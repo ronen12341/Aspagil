@@ -98,6 +98,7 @@
   .opt .q{font-weight:600;color:var(--mute);font-size:.9rem;}
   .opt .t{font-size:1.75rem;font-weight:800;color:var(--brown);line-height:1.2;margin:2px 0;}
   .opt .u{color:var(--mute);font-size:.8rem;}
+  .opt .sh{color:var(--coffee);font-size:.76rem;font-weight:600;margin-top:4px;}
   .opt .sel{margin-top:12px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);}
   .opt:has(input:checked) .sel{border:6px solid var(--brown);}
   #lpOrder{margin-top:16px;}
@@ -107,6 +108,8 @@
   /* gallery */
   .galnote{text-align:center;color:var(--mute);font-size:.84rem;margin-bottom:14px;}
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:960px;margin:0 auto;}
+  .gal figure{position:relative;}
+  .gal .badge{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.9);color:var(--brown);font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;pointer-events:none;}
   .gal img{width:100%;height:auto;aspect-ratio:564/624;object-fit:cover;border-radius:14px;cursor:zoom-in;}
   .lb{position:fixed;inset:0;background:rgba(20,12,6,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
   .lb.on{display:flex;}
@@ -183,16 +186,16 @@
     <div class="order">
       <h2>בחרו כמות והזמינו</h2>
       <div class="opts" role="radiogroup" aria-label="כמות">
-        <label class="opt"><input type="radio" name="lpqty" value="500" data-total="500"><span class="q">500 כוסות</span><span class="t">₪500</span><span class="u">₪1.00 לכוס</span><span class="sel"></span></label>
-        <label class="opt hot"><input type="radio" name="lpqty" value="1000" data-total="800" checked><span class="tag">מומלץ</span><span class="q">1,000 כוסות</span><span class="t">₪800</span><span class="u">₪0.80 לכוס</span><span class="sel"></span></label>
-        <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span><span class="sel"></span></label>
-        <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span><span class="sel"></span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="500" data-total="500"><span class="q">500 כוסות</span><span class="t">₪500</span><span class="u">₪1.00 לכוס</span><span class="sh">+60 ₪ משלוח</span><span class="sel"></span></label>
+        <label class="opt hot"><input type="radio" name="lpqty" value="1000" data-total="800" checked><span class="tag">מומלץ</span><span class="q">1,000 כוסות</span><span class="t">₪800</span><span class="u">₪0.80 לכוס</span><span class="sh">+60 ₪ משלוח</span><span class="sel"></span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span><span class="sh">+250 ₪ משלוח</span><span class="sel"></span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span><span class="sh">משלוח בתיאום</span><span class="sel"></span></label>
       </div>
       <a class="btn btn-main btn-block" id="lpOrder" href="/order?qty=1000">להזמנת 1,000 כוסות · ₪800</a>
       <ul class="terms">
         <li>מחיר כולל מע"מ · <a href="/paper-cups#prices">מחירון מלא</a></li>
         <li>הדמיה תוך 24 שעות · ייצור 2–14 ימי עסקים לאחר אישור העיצוב</li>
-        <li>משלוח בתשלום נוסף (עד 1,000 כוסות 60 ש"ח), עד 6 ימי עסקים · איסוף עצמי חינם מבני ברק</li>
+        <li>משלוח בתשלום נוסף (עד 1,000 כוסות 60 ש"ח), עד 6 ימי עסקים · איסוף עצמי חינם מבני ברק בתיאום מראש</li>
         <li>כוסות 9oz (250 מ"ל) לשתייה חמה בלבד</li>
       </ul>
     </div>
@@ -202,14 +205,13 @@
 <!-- GALLERY -->
 <section class="sec">
   <div class="wrap">
-    <p class="galnote">הדמיות שהכנו ללקוחות</p>
-    <div class="gal">
-      <img src="/assets/cups/mockups/libi.webp" alt="הדמיה: כוס לבית קפה" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/torah.webp" alt="הדמיה: כוס לארגון" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/hagiga.webp" alt="הדמיה: כוס לאירוע" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/astramed.webp" alt="הדמיה: כוס עם לוגו" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/segal.webp" alt="הדמיה: כוס למשרד" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/aishivuk.webp" alt="הדמיה: כוס בהדפסה צבעונית" loading="lazy" width="564" height="624">
+        <div class="gal">
+      <figure><img src="/assets/cups/mockups/libi.webp" alt="הדמיה: כוס לבית קפה" loading="lazy" width="564" height="624"><span class="badge">הדמיה</span></figure>
+      <figure><img src="/assets/cups/mockups/torah.webp" alt="הדמיה: כוס לארגון" loading="lazy" width="564" height="624"><span class="badge">הדמיה</span></figure>
+      <figure><img src="/assets/cups/mockups/hagiga.webp" alt="הדמיה: כוס לאירוע" loading="lazy" width="564" height="624"><span class="badge">הדמיה</span></figure>
+      <figure><img src="/assets/cups/mockups/astramed.webp" alt="הדמיה: כוס עם לוגו" loading="lazy" width="564" height="624"><span class="badge">הדמיה</span></figure>
+      <figure><img src="/assets/cups/mockups/segal.webp" alt="הדמיה: כוס למשרד" loading="lazy" width="564" height="624"><span class="badge">הדמיה</span></figure>
+      <figure><img src="/assets/cups/mockups/aishivuk.webp" alt="הדמיה: כוס בהדפסה צבעונית" loading="lazy" width="564" height="624"><span class="badge">הדמיה</span></figure>
     </div>
   </div>
 </section>
