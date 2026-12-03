@@ -70,45 +70,49 @@
   .hero h1{font-size:3.3rem;line-height:1.08;font-weight:900;letter-spacing:-1.2px;color:var(--brown);margin-bottom:12px;}
   .hero h1 em{font-style:normal;color:var(--accent);}
   .hero .sub{font-size:1.15rem;color:#5c4a3d;margin-bottom:16px;}
-  .from{font-size:1.1rem;color:var(--brown);margin-bottom:16px;}
-  .from b{font-size:1.9rem;font-weight:900;}
+  .from{display:inline-flex;align-items:baseline;gap:10px;background:#fff;border:1px solid #e8dccb;border-radius:14px;padding:10px 18px;color:var(--brown);font-weight:700;margin-bottom:20px;}
+  .from b{font-size:2.3rem;font-weight:900;line-height:1;}
+  .from span:last-child{color:var(--mute);font-size:.88rem;font-weight:600;}
   .facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:22px;color:var(--coffee);font-weight:700;font-size:.9rem;}
   .facts span{display:inline-flex;align-items:center;gap:6px;}
   .hero-cta{display:flex;gap:10px;flex-wrap:wrap;}
-  .cups{position:relative;height:400px;}
+  .cups{position:relative;height:470px;}
   .cups img{height:auto;position:absolute;border-radius:16px;box-shadow:0 20px 44px rgba(59,42,30,.2);background:#eee;}
-  .cups .c1{width:52%;right:24%;top:0;z-index:2;}
-  .cups .c2{width:42%;right:0;top:70px;z-index:1;transform:rotate(4deg);}
-  .cups .c3{width:42%;left:0;top:88px;z-index:1;transform:rotate(-5deg);}
+  .cups .c1{width:58%;right:21%;top:0;z-index:2;}
+  .cups .c2{width:44%;right:-2%;top:90px;z-index:1;transform:rotate(5deg);}
+  .cups .c3{width:44%;left:-2%;top:104px;z-index:1;transform:rotate(-6deg);}
 
   .sec{padding:40px 0;}
   .sec.sand{background:var(--sand);}
   .sec h2{font-size:1.7rem;font-weight:900;letter-spacing:-.5px;text-align:center;color:var(--brown);margin-bottom:18px;}
 
-  .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:0 auto;}
-  .price{position:relative;background:#fff;border-radius:20px;padding:24px 16px;text-align:center;box-shadow:0 10px 28px rgba(59,42,30,.1);border:2px solid transparent;}
-  .price.hot{border-color:var(--accent);}
-  .price .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:800;font-size:.74rem;padding:3px 12px;border-radius:999px;white-space:nowrap;}
-  .price .q{font-weight:800;color:var(--coffee);}
-  .price .p{font-size:2.8rem;font-weight:900;color:var(--brown);line-height:1.1;margin:4px 0;}
-  .price .p small{font-size:1.2rem;margin-left:2px;}
-  .price .u{color:var(--mute);font-size:.9rem;}
-  .price .pick{display:inline-block;margin-top:12px;background:var(--brown);color:#fff;font-weight:800;font-size:.92rem;padding:10px 22px;border-radius:999px;}
-  .price.hot .pick{background:var(--accent);}
-  .pnote{text-align:center;color:var(--mute);font-size:.88rem;margin-top:14px;}
-  .pnote a{color:var(--brown);font-weight:800;text-decoration:underline;}
-
-  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .order{max-width:760px;margin:0 auto;background:#fff;border-radius:24px;padding:30px 28px;box-shadow:0 20px 50px rgba(59,42,30,.14);}
+  .order h2{margin-bottom:20px;}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+  .opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 6px 14px;border:2px solid #e6dccd;border-radius:16px;cursor:pointer;background:var(--cream);transition:border-color .15s,background .15s;}
+  .opt input{position:absolute;opacity:0;pointer-events:none;}
+  .opt.hot{border-color:#dcc2a6;}
+  .opt:has(input:checked){border-color:var(--brown);background:#fff;box-shadow:0 0 0 3px rgba(59,42,30,.1);}
+  .opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;}
+  .opt .tag{position:absolute;top:-10px;background:var(--accent);color:#fff;font-weight:800;font-size:.7rem;padding:2px 10px;border-radius:999px;}
+  .opt .q{font-weight:800;color:var(--coffee);font-size:.95rem;}
+  .opt .t{font-size:1.75rem;font-weight:900;color:var(--brown);line-height:1.15;}
+  .opt .u{color:var(--mute);font-size:.84rem;}
+  .btn-xl{font-size:1.15rem;padding:18px 34px;}
+  .btn-block{width:100%;}
+  .terms{text-align:center;color:var(--mute);font-size:.86rem;line-height:1.7;margin-top:14px;}
+  .terms b{color:var(--brown);}
+  .terms a{color:var(--brown);font-weight:800;text-decoration:underline;}
+  .trustbar{display:flex;flex-wrap:wrap;gap:0;margin-top:16px;color:var(--mute);font-weight:700;font-size:.88rem;}
+  .trustbar span+span::before{content:"|";margin:0 10px;color:#cdbfae;}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto;}
+  .gal img{aspect-ratio:564/624;object-fit:cover;}
   .gal img{width:100%;height:auto;border-radius:16px;box-shadow:0 8px 22px rgba(59,42,30,.14);cursor:zoom-in;}
   .lb{position:fixed;inset:0;background:rgba(20,12,6,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
   .lb.on{display:flex;}
   .lb img{max-height:88vh;max-width:92vw;width:auto;border-radius:14px;}
   .lb button{position:absolute;top:16px;left:18px;background:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer;}
 
-  .ben{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-  .ben div{background:#fff;border-radius:14px;padding:16px 10px;text-align:center;box-shadow:0 4px 14px rgba(59,42,30,.07);color:var(--coffee);}
-  .ben svg{margin:0 auto 6px;}
-  .ben b{display:block;color:var(--brown);font-size:.95rem;line-height:1.3;}
   .faq{max-width:720px;margin:0 auto;}
   .faq details{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:8px;box-shadow:0 3px 10px rgba(59,42,30,.06);}
   .faq summary{font-weight:800;cursor:pointer;color:var(--brown);}
@@ -119,18 +123,27 @@
 
   .mbar{display:none;}
   @media(max-width:860px){
+    .order{padding:22px 14px;border-radius:20px;}
+    .opts{grid-template-columns:1fr 1fr;gap:10px;}
+    .opt{padding:16px 4px 12px;} .opt .t{font-size:1.6rem;}
+    .hero-cta .btn-wa{display:none;}
+    .hero-cta .btn-main{width:100%;}
+    .from b{font-size:2rem;}
+    .trustbar{font-size:.8rem;justify-content:center;}
+    #lpOrder{font-size:1rem;padding:17px 10px;white-space:nowrap;}
+    .cups{margin-bottom:-24px;}
     .hero{padding-bottom:26px;}
     .hero .wrap{grid-template-columns:1fr;gap:18px;}
     .hero h1{font-size:2.15rem;margin-bottom:8px;}
     .hero .sub{font-size:1rem;margin-bottom:12px;}
     .from{margin-bottom:12px;} .from b{font-size:1.6rem;}
     .facts{gap:6px 14px;font-size:.82rem;margin-bottom:0;}
-    .hero-cta{display:none;}
-    .cups{height:250px;}
-    .cups .c2{top:44px;} .cups .c3{top:58px;}
-    .ben b{font-size:.78rem;} .ben div{padding:12px 4px;} .sec{padding:28px 0;} .sec h2{font-size:1.35rem;margin-bottom:14px;}
-    .prices{grid-template-columns:1fr 1fr;gap:10px;} .price{padding:16px 6px;border-radius:16px;} .price .p{font-size:2rem;} .price .q{font-size:.9rem;} .price .u{font-size:.84rem;} .price .pick{padding:9px 16px;font-size:.88rem;} .price .tag{font-size:.7rem;padding:3px 10px;}
-    .gal{grid-template-columns:1fr 1fr;gap:10px;}
+    
+    .cups{height:300px;}
+    .cups .c2{top:52px;} .cups .c3{top:66px;}
+    .sec{padding:28px 0;} .sec h2{font-size:1.35rem;margin-bottom:14px;}
+    
+    .gal{grid-template-columns:1fr 1fr;gap:12px;}
     .mbar{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;box-shadow:0 -3px 16px rgba(0,0,0,.25);}
     .mbar a{padding:10px 16px;text-align:center;font-weight:800;color:#fff;display:flex;flex-direction:column;justify-content:center;min-height:56px;}
     .mbar small{font-weight:600;font-size:.74rem;opacity:.85;}
@@ -154,12 +167,13 @@
   <div class="wrap">
     <div>
       <h1>כוסות נייר ממותגות <em>עם הלוגו שלכם</em></h1>
-      <p class="sub">הדמיה חינם תוך 24 שעות · מפעל ישראלי מאז 1995</p>
-      <p class="from">500 כוסות ב-<b>₪500</b> כולל מע"מ</p>
+      <p class="sub">הדפסה צבעונית לפי העיצוב שלכם, עם הדמיה חינם תוך 24 שעות לפני הייצור.</p>
+      <p class="from"><span>500 כוסות</span><b>₪500</b><span>כולל מע"מ</span></p>
       <div class="hero-cta">
-        <a class="btn btn-main" href="/order">הזמינו עכשיו</a>
+        <a class="btn btn-main btn-xl" href="#prices">הזמינו עכשיו</a>
         <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו בוואטסאפ</a>
       </div>
+      <p class="trustbar"><span>מפעל ישראלי</span><span>מאז 1995</span><span>500+ לקוחות פעילים</span></p>
     </div>
     <div class="cups" aria-label="הדמיות של כוסות ממותגות">
       <img class="c3" src="/assets/cups/mockups/shalma.webp" alt="כוס נייר סגולה ממותגת" width="564" height="624">
@@ -169,17 +183,20 @@
   </div>
 </section>
 
-<!-- PRICES -->
+<!-- ORDER -->
 <section class="sec sand" id="prices">
   <div class="wrap">
-    <h2>בחרו כמות</h2>
-    <div class="prices">
-      <a class="price" href="/order?qty=500"><div class="q">500 כוסות</div><div class="p"><small>₪</small>500</div><div class="u">₪1.00 לכוס</div><span class="pick">להזמנה</span></a>
-      <a class="price hot" href="/order?qty=1000"><span class="tag">מומלץ</span><div class="q">1,000 כוסות</div><div class="p"><small>₪</small>800</div><div class="u">₪0.80 לכוס</div><span class="pick">להזמנה</span></a>
-      <a class="price" href="/order?qty=5000"><div class="q">5,000 כוסות</div><div class="p"><small>₪</small>2,750</div><div class="u">₪0.55 לכוס</div><span class="pick">להזמנה</span></a>
-      <a class="price" href="/order?qty=10000"><div class="q">10,000 כוסות</div><div class="p"><small>₪</small>4,500</div><div class="u">₪0.45 לכוס</div><span class="pick">להזמנה</span></a>
+    <div class="order">
+      <h2>בחרו כמות והזמינו</h2>
+      <div class="opts" role="radiogroup" aria-label="כמות">
+        <label class="opt"><input type="radio" name="lpqty" value="500" data-total="500"><span class="q">500 כוסות</span><span class="t">₪500</span><span class="u">₪1.00 לכוס</span></label>
+        <label class="opt hot"><input type="radio" name="lpqty" value="1000" data-total="800" checked><span class="tag">מומלץ</span><span class="q">1,000 כוסות</span><span class="t">₪800</span><span class="u">₪0.80 לכוס</span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span></label>
+      </div>
+      <a class="btn btn-main btn-xl btn-block" id="lpOrder" href="/order?qty=1000">להזמנת 1,000 כוסות · ₪800</a>
+      <p class="terms">המחירים כוללים מע"מ · <b>משלוח בתשלום נוסף</b> (עד 1,000 כוסות 60 ש"ח) · <b>איסוף עצמי מבני ברק חינם</b><br>ייצור 2–14 ימי עסקים מאישור ההדמיה + משלוח עד 6 ימי עסקים · לשתייה חמה בלבד · <a href="/paper-cups#prices">מחירון מלא</a></p>
     </div>
-    <p class="pnote">המחירים כוללים מע"מ. משלוח בתשלום נוסף. הכוסות לשתייה חמה בלבד. <a href="/paper-cups#prices">מחירון מלא</a></p>
   </div>
 </section>
 
@@ -193,17 +210,6 @@
       <img src="/assets/cups/mockups/astramed.webp" alt="הדמיית כוס עם לוגו" loading="lazy" width="564" height="624">
       <img src="/assets/cups/mockups/segal.webp" alt="הדמיית כוס למשרד" loading="lazy" width="564" height="624">
       <img src="/assets/cups/mockups/aishivuk.webp" alt="הדמיית כוס בהדפסה צבעונית" loading="lazy" width="564" height="624">
-    </div>
-  </div>
-</section>
-
-<!-- BENEFITS -->
-<section class="sec" style="padding-top:0;">
-  <div class="wrap">
-    <div class="ben">
-      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg><b>ייצור ישראלי מאז 1995</b></div>
-      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg><b>הדפסה צבעונית איכותית</b></div>
-      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>הדמיה חינם תוך 24 שעות</b></div>
     </div>
   </div>
 </section>
@@ -226,11 +232,15 @@
 <div class="lb" id="lb" role="dialog" aria-label="תמונה מוגדלת"><button type="button" aria-label="סגירה">×</button><img id="lbi" alt=""></div>
 
 <div class="mbar">
-  <a class="c" href="/order"><small>מ-₪500 ל-500 כוסות</small>להזמנה</a>
+  <a class="c" id="barOrder" href="#prices"><small id="barTxt">החל מ-₪500 ל-500 כוסות</small>להזמנה</a>
   <a class="w" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">וואטסאפ</a>
 </div>
 
 <script>
+const lpBtn=document.getElementById('lpOrder'),barA=document.getElementById('barOrder'),barT=document.getElementById('barTxt');
+function syncQty(){const r=document.querySelector('input[name=lpqty]:checked');if(!r)return;const q=r.value,n=Number(q).toLocaleString('en-US'),t=r.dataset.total,url='/order?qty='+q;
+  lpBtn.href=url;lpBtn.textContent='להזמנת '+n+' כוסות · ₪'+t;return [url,n,t];}
+document.querySelectorAll('input[name=lpqty]').forEach(r=>r.addEventListener('change',()=>{const [url,n,t]=syncQty();barA.href=url;barT.textContent=n+' כוסות · ₪'+t;}));syncQty();
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on');}));
 lb.addEventListener('click',()=>lb.classList.remove('on'));
