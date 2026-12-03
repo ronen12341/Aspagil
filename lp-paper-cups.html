@@ -79,7 +79,7 @@
   .hero h1 em{font-style:normal;color:var(--accent);}
   .hero .sub{font-size:1.2rem;color:#5c4a3d;max-width:460px;margin-bottom:22px;}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;}
-  .pills span{background:#fff;border:1px solid #e8dccb;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;color:var(--brown);}
+  .pills span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e8dccb;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;color:var(--brown);}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
   .cups{position:relative;height:430px;}
   .cups img{height:auto;position:absolute;border-radius:18px;box-shadow:0 24px 50px rgba(59,42,30,.22);background:#eee;}
@@ -102,6 +102,8 @@
   .price .p{font-size:3rem;font-weight:900;color:var(--brown);line-height:1.1;margin:6px 0;}
   .price .p small{font-size:1.3rem;margin-left:2px;}
   .price .u{color:var(--mute);font-size:.92rem;}
+  .price .pick{display:inline-block;margin-top:14px;background:var(--brown);color:#fff;font-weight:800;font-size:.95rem;padding:11px 24px;border-radius:999px;}
+  .price.hot .pick{background:var(--accent);}
   .pnote{text-align:center;color:var(--mute);font-size:.92rem;margin-top:16px;}
 
   /* gallery */
@@ -110,11 +112,17 @@
   .strip img{height:300px;width:auto;border-radius:18px;box-shadow:0 12px 30px rgba(59,42,30,.16);}
   .strip figcaption{margin-top:10px;font-weight:700;color:var(--brown);font-size:.92rem;}
 
+  @media(min-width:861px){.strip{display:grid;grid-template-columns:repeat(3,1fr);max-width:1120px;margin:0 auto;overflow:visible;}.strip figure{width:100%;}.strip img{width:100%;height:auto;}}
+  .strip img{cursor:zoom-in;}
+  .lb{position:fixed;inset:0;background:rgba(20,12,6,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
+  .lb.on{display:flex;}
+  .lb img{max-height:88vh;max-width:92vw;width:auto;border-radius:14px;}
+  .lb button{position:absolute;top:16px;left:18px;background:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer;}
   /* steps + why */
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   .card{background:#fff;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 8px 24px rgba(59,42,30,.07);}
-  .card .ic{width:52px;height:52px;border-radius:50%;background:var(--sand);color:var(--coffee);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;margin:0 auto 12px;}
+  .card .ic{width:52px;height:52px;border-radius:50%;background:var(--sand);color:var(--coffee);display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;margin:0 auto 12px;}
   .card b{display:block;font-size:1.08rem;color:var(--brown);margin-bottom:4px;}
   .card span{color:var(--mute);font-size:.94rem;}
 
@@ -174,12 +182,12 @@
   <div class="wrap">
     <div>
       <span class="eyebrow reveal">כוסות נייר ממותגות · מפעל ישראלי</span>
-      <h1 class="reveal">הכוס שלכם.<br><em>המותג שלכם.</em></h1>
-      <p class="sub reveal">כוסות נייר ממותגות בהדפסה איכותית, החל מ-500 יחידות בלבד.</p>
-      <div class="pills reveal"><span>הדמיה חינם תוך 24 שעות</span><span>ייצור בישראל</span><span>מ-500 יחידות</span></div>
+      <h1 class="reveal">כל כוס היא <em>שלט פרסום</em> של המותג שלכם</h1>
+      <p class="sub reveal">כוסות נייר ממותגות בהדפסה דיגיטלית איכותית, החל מ-500 יחידות בלבד.</p>
+      <div class="pills reveal"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg>מפעל ישראלי מאז 1995</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>הדמיה חינם תוך 24 שעות</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>החל מ-500 יחידות</span></div>
       <div class="hero-cta reveal">
-        <a class="btn btn-main btn-lg" href="#order">להזמנת כוסות</a>
-        <a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו להדמיה בוואטסאפ</a>
+        <a class="btn btn-main btn-lg" href="#order">להזמנה אונליין</a>
+        <a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שליחת לוגו בוואטסאפ</a>
       </div>
     </div>
     <div class="cups reveal" aria-label="הדמיות של כוסות ממותגות">
@@ -194,10 +202,10 @@
 <section class="sec sand">
   <div class="wrap">
     <h2>מחיר סופי וברור</h2>
-    <p class="sub2">כולל מע"מ. ההדמיה חינם.</p>
+    <p class="sub2">מחיר סופי כולל מע"מ · משלוח מ-60 ש"ח · איסוף עצמי חינם</p>
     <div class="prices">
-      <a class="price" href="/order?qty=500"><div class="q">500 כוסות</div><div class="p"><small>₪</small>500</div><div class="u">₪1.00 לכוס</div></a>
-      <a class="price hot" href="/order?qty=1000"><span class="tag">הכי משתלם</span><div class="q">1,000 כוסות</div><div class="p"><small>₪</small>800</div><div class="u">₪0.80 לכוס</div></a>
+      <a class="price" href="/order?qty=500"><div class="q">500 כוסות</div><div class="p"><small>₪</small>500</div><div class="u">₪1.00 לכוס</div><span class="pick">בחירה והזמנה</span></a>
+      <a class="price hot" href="/order?qty=1000"><span class="tag">הכי משתלם</span><div class="q">1,000 כוסות</div><div class="p"><small>₪</small>800</div><div class="u">₪0.80 לכוס</div><span class="pick">בחירה והזמנה</span></a>
     </div>
     <p class="pnote">כמויות נוספות: 2,000 יח׳ ₪1,500 · 3,000 יח׳ ₪2,100 · 5,000 יח׳ ₪2,750 · 10,000 יח׳ ₪4,500</p>
   </div>
@@ -222,23 +230,23 @@
     <h2>איך זה עובד?</h2>
     <p class="sub2">שלושה צעדים, בלי להתעסק עם מעצב</p>
     <div class="grid3">
-      <div class="card"><div class="ic">1</div><b>שולחים לוגו</b><span>גם JPG פשוט. אין מעצב? נעזור.</span></div>
-      <div class="card"><div class="ic">2</div><b>מקבלים הדמיה בחינם</b><span>תוך 24 שעות, לפני שמתחילים לייצר.</span></div>
-      <div class="card"><div class="ic">3</div><b>מאשרים ומקבלים</b><span>ייצור 2–14 ימי עסקים, ואז משלוח או איסוף.</span></div>
+      <div class="card"><div class="ic">01</div><b>שולחים לוגו</b><span>גם JPG פשוט. אין מעצב? נעזור.</span></div>
+      <div class="card"><div class="ic">02</div><b>מקבלים הדמיה בחינם</b><span>תוך 24 שעות, לפני שמתחילים לייצר.</span></div>
+      <div class="card"><div class="ic">03</div><b>מאשרים ומקבלים</b><span>ייצור 2–14 ימי עסקים, ואז משלוח או איסוף.</span></div>
     </div>
     <h2 style="margin-top:46px;">למה אצלנו?</h2>
     <p class="sub2">&nbsp;</p>
     <div class="grid4" style="margin-top:-14px;">
-      <div class="card"><b>ייצור ישראלי</b><span>מפעל בבני ברק, מאז 1995</span></div>
-      <div class="card"><b>הדפסה איכותית</b><span>דיגיטלית, ללא הגבלת צבעים</span></div>
-      <div class="card"><b>הדמיה ללא עלות</b><span>רואים לפני שמייצרים</span></div>
-      <div class="card"><b>מ-500 יחידות</b><span>הזמנה קטנה, בלי התחייבות גדולה</span></div>
+      <div class="card"><b>מפעל ישראלי בבני ברק</b><span>ייצור ישירות מהיצרן</span></div>
+      <div class="card"><b>ניסיון של עשרות שנים</b><span>מאז 1995, הדפסה דיגיטלית ללא הגבלת צבעים</span></div>
+      <div class="card"><b>הדמיה חינם לפני ייצור</b><span>רואים לפני שמייצרים</span></div>
+      <div class="card"><b>הזמנה החל מ-500 יחידות</b><span>בלי התחייבות גדולה</span></div>
     </div>
   </div>
 </section>
 
 <!-- ORDER -->
-<section class="sec" id="order">
+<section class="sec" id="order" style="scroll-margin-top:12px;">
   <div class="wrap">
     <div class="order" id="quote">
       <h2>הזמינו כוסות</h2>
@@ -287,15 +295,20 @@
   <a href="/about">אודות</a> · <a href="/customers">לקוחות</a> · <a href="/faq">שאלות נפוצות</a>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-label="תמונה מוגדלת"><button type="button" id="lbx" aria-label="סגירה">×</button><img id="lbi" alt=""></div>
+
 <div class="mbar">
-  <a class="c" href="tel:039600550">☎ חייגו</a>
-  <a class="w" href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="c" href="#order">להזמנה</a>
+  <a class="w" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שליחת לוגו</a>
 </div>
 
 <script>
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.querySelectorAll('.strip img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on');}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
 const qtySel=document.getElementById('f-qty'),lpBtn=document.getElementById('lpSubmit');
 lpBtn.addEventListener('click',()=>{
   const q=qtySel.value;
