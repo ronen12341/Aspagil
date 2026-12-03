@@ -46,146 +46,203 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --wa:#25D366;
-    --btn:#161616;
-    --btn-h:#000;
-  }
+  :root{--cream:#FBF7F1;--sand:#F1E8DB;--brown:#3B2A1E;--coffee:#8A5A3B;--accent:#B5733F;--wa:#25D366;--ink:#1d1510;--mute:#7a6a5d;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
-  body{font-family:'Heebo',sans-serif;color:#141414;background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 26px;}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
   a{text-decoration:none;color:inherit;}
   img{max-width:100%;display:block;}
-
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
   .reveal.in{opacity:1;transform:none;}
-  .reveal.d1{transition-delay:.12s;} .reveal.d2{transition-delay:.24s;} .reveal.d3{transition-delay:.36s;}
 
-  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:1.05rem;
-       padding:16px 34px;border-radius:6px;border:none;cursor:pointer;font-family:inherit;line-height:1;white-space:nowrap;
-       transition:transform .2s,box-shadow .2s,background .2s;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:1.02rem;padding:16px 30px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;line-height:1.1;transition:transform .2s,box-shadow .2s,background .2s;}
   .btn:hover{transform:translateY(-2px);}
-  .btn-main{background:var(--btn);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28);}
-  .btn-main:hover{background:var(--btn-h);box-shadow:0 12px 28px rgba(0,0,0,.36);}
-  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.3);}
-  .btn-light{background:#fff;color:#111;box-shadow:0 8px 22px rgba(0,0,0,.18);}
-  .btn-lg{font-size:1.12rem;padding:18px 40px;}
+  .btn-main{background:var(--brown);color:#fff;box-shadow:0 10px 24px rgba(59,42,30,.28);}
+  .btn-main:hover{background:#25190f;}
+  .btn-wa{background:#fff;color:var(--brown);border:1.5px solid var(--brown);}
+  .btn-wa:hover{background:var(--sand);}
+  .btn-lg{padding:19px 38px;font-size:1.1rem;}
   .btn-block{width:100%;}
 
-  /* top */
-  .top{position:absolute;top:0;left:0;right:0;z-index:20;}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;}
-  .logo{font-weight:900;font-size:1.55rem;color:#fff;letter-spacing:-.5px;text-shadow:0 2px 12px rgba(0,0,0,.4);}
-  .logo small{display:block;font-size:.66rem;font-weight:500;color:rgba(255,255,255,.78);letter-spacing:1px;}
-  .top-phone{font-weight:800;font-size:1.15rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);}
-  .top-actions{display:flex;align-items:center;gap:16px;}
-  @media(max-width:560px){.top-phone span{display:none;}.top .btn{padding:11px 18px;font-size:.9rem;}}
+  header.top{padding:18px 0;}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-weight:900;font-size:1.5rem;color:var(--brown);letter-spacing:-.5px;line-height:1;}
+  .logo small{display:block;font-size:.66rem;font-weight:500;color:var(--mute);letter-spacing:1px;margin-top:3px;}
+  .top-phone{font-weight:800;color:var(--brown);}
 
-  /* HERO with photo */
-  .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
-        background:#111 center/cover no-repeat;
-        background-image:linear-gradient(120deg,#0d0d0d 0%,#1f1f1f 55%,#3a2a1c 100%);}
-  @media(max-width:940px){.hero{min-height:auto;padding:96px 0 44px;
-        background-image:linear-gradient(180deg,#0d0d0d,#2a2118);}}
-  .hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;width:100%;}
-  @media(max-width:940px){.hero .wrap{grid-template-columns:1fr;gap:30px;}}
+  /* hero */
+  .hero{padding:18px 0 54px;}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .eyebrow{display:inline-block;color:var(--coffee);font-weight:700;font-size:.82rem;letter-spacing:2px;margin-bottom:14px;}
+  .hero h1{font-size:3.7rem;line-height:1.06;font-weight:900;letter-spacing:-1.5px;color:var(--brown);margin-bottom:16px;}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero .sub{font-size:1.2rem;color:#5c4a3d;max-width:460px;margin-bottom:22px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;}
+  .pills span{background:#fff;border:1px solid #e8dccb;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;color:var(--brown);}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .cups{position:relative;height:430px;}
+  .cups img{height:auto;position:absolute;border-radius:18px;box-shadow:0 24px 50px rgba(59,42,30,.22);background:#eee;}
+  .cups .c1{width:52%;right:24%;top:0;z-index:2;}
+  .cups .c2{width:42%;right:0;top:78px;z-index:1;transform:rotate(4deg);}
+  .cups .c3{width:42%;left:0;top:96px;z-index:1;transform:rotate(-5deg);}
 
-  .eyebrow{display:inline-block;color:rgba(255,255,255,.82);font-weight:600;font-size:.82rem;letter-spacing:3px;margin-bottom:18px;text-shadow:0 2px 12px rgba(0,0,0,.5);}
-  .hero h1{font-size:3.6rem;line-height:1.07;font-weight:900;letter-spacing:-1.5px;color:#fff;margin-bottom:18px;text-shadow:0 2px 20px rgba(0,0,0,.45);}
-  @media(max-width:940px){.hero h1{font-size:2.4rem;}}
-  .hero h1 em{font-style:normal;position:relative;white-space:nowrap;}
-  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:#fff;opacity:.85;}
-  .hero .sub{font-size:1.3rem;font-weight:300;color:rgba(255,255,255,.94);max-width:440px;margin-bottom:30px;text-shadow:0 2px 14px rgba(0,0,0,.5);}
-  @media(max-width:940px){.hero .sub{font-size:1.08rem;}}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
-  .micro{margin-top:26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:rgba(255,255,255,.9);font-weight:500;font-size:.95rem;text-shadow:0 2px 12px rgba(0,0,0,.5);}
-  .micro .stars{color:#fff;letter-spacing:2px;}
-  .micro .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4);}
+  .sec{padding:54px 0;}
+  .sec.sand{background:var(--sand);}
+  .sec h2{font-size:2rem;font-weight:900;letter-spacing:-.6px;text-align:center;color:var(--brown);margin-bottom:8px;}
+  .sec .sub2{text-align:center;color:var(--mute);margin-bottom:28px;}
 
-  /* form */
-  .formcard{background:#fff;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.4);padding:32px 30px;}
-  .formcard h2{font-size:1.55rem;font-weight:900;letter-spacing:-.5px;}
-  .formcard .lead{color:#6E7074;font-size:.96rem;margin:6px 0 20px;}
-  .formcard label{display:block;font-weight:700;font-size:.84rem;margin-bottom:6px;color:#26272A;}
-  .formcard input,.formcard select{width:100%;padding:14px 15px;border:1.5px solid #E4E6E9;border-radius:9px;
-        font-family:inherit;font-size:1rem;margin-bottom:15px;background:#fafafa;transition:border-color .15s,box-shadow .15s;}
-  .formcard input:focus,.formcard select:focus{outline:none;border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.08);background:#fff;}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 13px;}
-  @media(max-width:440px){.row2{grid-template-columns:1fr;}}
-  .hp{position:absolute;left:-9999px;width:0;height:0;opacity:0;}
-  .formnote{text-align:center;font-size:.88rem;color:#8E9197;margin-top:14px;}
-  .formnote a{color:#111;font-weight:800;}
-  .msg{display:none;padding:14px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;font-size:.95rem;}
-  .msg.ok{display:block;background:#EEF7F1;color:#177a43;border:1px solid #b6e0c6;}
-  .msg.err{display:block;background:#FBECEC;color:#a23434;border:1px solid #ecbcbc;}
+  /* prices */
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto;}
+  .price{position:relative;background:#fff;border-radius:22px;padding:30px 22px;text-align:center;box-shadow:0 12px 34px rgba(59,42,30,.1);border:2px solid transparent;transition:transform .2s;}
+  .price:hover{transform:translateY(-3px);}
+  .price.hot{border-color:var(--accent);}
+  .price .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:800;font-size:.78rem;padding:4px 14px;border-radius:999px;}
+  .price .q{font-weight:800;color:var(--coffee);}
+  .price .p{font-size:3rem;font-weight:900;color:var(--brown);line-height:1.1;margin:6px 0;}
+  .price .p small{font-size:1.3rem;margin-left:2px;}
+  .price .u{color:var(--mute);font-size:.92rem;}
+  .pnote{text-align:center;color:var(--mute);font-size:.92rem;margin-top:16px;}
 
-  .foot{background:#0d0d0d;color:#8d8d8d;text-align:center;padding:26px 18px;font-size:.88rem;}
-  .foot a{color:#e0e0e0;font-weight:600;}
+  /* gallery */
+  .strip{display:flex;gap:16px;overflow-x:auto;padding:4px 24px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+  .strip figure{flex:0 0 auto;scroll-snap-align:center;text-align:center;}
+  .strip img{height:300px;width:auto;border-radius:18px;box-shadow:0 12px 30px rgba(59,42,30,.16);}
+  .strip figcaption{margin-top:10px;font-weight:700;color:var(--brown);font-size:.92rem;}
 
-  @media(max-width:640px){
-    .top{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));}
-    .top .wrap{height:auto;align-items:center;padding:10px 26px;}
-    .top .btn{display:none;}
-    .top-phone span{display:inline;}
-    .top-phone{font-size:1.1rem;}
-    .logo{font-size:1.3rem;}
-    .hero{padding-top:120px;}
-    .hero h1{font-size:2.1rem;}
-    .hero .sub{font-size:1.05rem;}
-    .eyebrow{margin-bottom:12px;font-size:.72rem;letter-spacing:1.5px;}
-    .formcard{padding:24px 20px;}
-  }
+  /* steps + why */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .card{background:#fff;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 8px 24px rgba(59,42,30,.07);}
+  .card .ic{width:52px;height:52px;border-radius:50%;background:var(--sand);color:var(--coffee);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;margin:0 auto 12px;}
+  .card b{display:block;font-size:1.08rem;color:var(--brown);margin-bottom:4px;}
+  .card span{color:var(--mute);font-size:.94rem;}
+
+  /* order */
+  .order{max-width:560px;margin:0 auto;background:#fff;border-radius:26px;padding:34px 30px;box-shadow:0 24px 60px rgba(59,42,30,.16);}
+  .order h2{margin-bottom:4px;}
+  .order label{display:block;font-weight:700;font-size:.86rem;margin-bottom:6px;color:var(--brown);}
+  .order select{width:100%;padding:15px;border:1.5px solid #e2d6c5;border-radius:12px;font-family:inherit;font-size:1rem;margin-bottom:14px;background:var(--cream);}
+  .order .terms{text-align:center;color:var(--mute);font-size:.88rem;margin-top:14px;line-height:1.7;}
+  .order .or{text-align:center;margin:14px 0 0;}
+
+  .faq{max-width:760px;margin:0 auto;}
+  .faq details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:10px;box-shadow:0 4px 14px rgba(59,42,30,.06);}
+  .faq summary{font-weight:800;cursor:pointer;color:var(--brown);}
+  .faq p{margin-top:10px;color:#5c4a3d;}
+
+  .final{text-align:center;padding:64px 0;background:var(--brown);color:#fff;}
+  .final h2{color:#fff;font-size:2.1rem;max-width:640px;margin:0 auto 22px;}
+  .final .btn{background:#fff;color:var(--brown);}
+
+  .foot{background:#241810;color:#b9a898;text-align:center;padding:24px 18px;font-size:.88rem;line-height:1.9;}
+  .foot a{color:#f1e8db;font-weight:600;}
 
   .mbar{display:none;}
-  @media(max-width:760px){
+  @media(max-width:860px){
+    .hero{padding-bottom:36px;}
+    .hero .wrap{grid-template-columns:1fr;gap:26px;}
+    .hero h1{font-size:2.5rem;}
+    .hero .sub{font-size:1.05rem;}
+    .cups{height:340px;}
+    .cups .c2,.cups .c3{top:60px;}
+    .sec{padding:40px 0;} .sec h2{font-size:1.55rem;}
+    .grid3{grid-template-columns:1fr;} .grid4{grid-template-columns:1fr 1fr;}
+    .strip img{height:240px;}
+    .price .p{font-size:2.4rem;}
+    .order{padding:26px 20px;border-radius:22px;}
+    .final h2{font-size:1.55rem;} .final{padding:46px 0;}
     .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;box-shadow:0 -3px 16px rgba(0,0,0,.25);}
     .mbar a{padding:15px;text-align:center;font-weight:800;color:#fff;}
-    .mbar .c{background:#111;} .mbar .w{background:var(--wa);}
+    .mbar .c{background:var(--brown);} .mbar .w{background:var(--wa);}
     body{padding-bottom:54px;}
   }
-
-  /* mockups */
-  .sec{padding:44px 0 36px;}
-  .sec h2{font-size:1.8rem;font-weight:900;letter-spacing:-.5px;text-align:center;margin-bottom:6px;}
-  .sec .sub2{text-align:center;color:#6E7074;margin-bottom:22px;}
-  .strip{display:flex;gap:14px;overflow-x:auto;padding:4px 26px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
-  .strip img{flex:0 0 auto;height:260px;width:auto;border-radius:12px;scroll-snap-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);}
-  .trust{text-align:center;color:#444;font-weight:600;font-size:.95rem;margin-top:18px;}
-  .trust a{font-weight:800;}
-  .cta-row{text-align:center;margin-top:22px;}
-  @media(max-width:760px){.sec h2{font-size:1.5rem;}.strip img{height:230px;}}
 </style>
 <script src="/assets/js/attribution.js"></script>
 </head>
 <body>
 
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">אספגיל<small>מפעל כוסות · מאז 1995</small></a>
+    <a class="top-phone" href="tel:039600550">☎ 03-9600550</a>
+  </div>
+</header>
+
 <!-- HERO -->
 <section class="hero">
-  <header class="top">
-    <div class="wrap">
-      <a class="logo" href="#">אספגיל<small>מאז 1995</small></a>
-      <div class="top-actions">
-        <a class="top-phone" href="tel:039600550">☎ <span>03-9600550</span></a>
-        <a class="btn btn-light" href="#quote">להזמנה אונליין</a>
-      </div>
-    </div>
-  </header>
-
   <div class="wrap">
     <div>
-      <span class="eyebrow reveal">כוסות נייר ממותגות 9oz · מפעל ישראלי</span>
-      <h1 class="reveal d1">הכוס שלכם.<br>הלוגו שלכם.<br><em>העסק שלכם.</em></h1>
-      <p class="sub reveal d2">כוסות נייר ממותגות החל מ-500 יחידות: 500 כוסות ב-500 ₪, 1,000 כוסות ב-800 ₪. מחיר כולל מע"מ.</p>
-      <div class="hero-cta reveal d2">
-        <a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">WhatsApp</a>
+      <span class="eyebrow reveal">כוסות נייר ממותגות · מפעל ישראלי</span>
+      <h1 class="reveal">הכוס שלכם.<br><em>המותג שלכם.</em></h1>
+      <p class="sub reveal">כוסות נייר ממותגות בהדפסה איכותית, החל מ-500 יחידות בלבד.</p>
+      <div class="pills reveal"><span>הדמיה חינם תוך 24 שעות</span><span>ייצור בישראל</span><span>מ-500 יחידות</span></div>
+      <div class="hero-cta reveal">
+        <a class="btn btn-main btn-lg" href="#order">להזמנת כוסות</a>
+        <a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו להדמיה בוואטסאפ</a>
       </div>
-      <div class="micro reveal d3">מפעל ישראלי מאז 1995 <span class="dot"></span> הדמיה חינם לפני ייצור <span class="dot"></span> אין מעצב? נעזור</div>
     </div>
+    <div class="cups reveal" aria-label="הדמיות של כוסות ממותגות">
+      <img class="c3" src="/assets/cups/mockups/shalma.webp" alt="כוס נייר סגולה ממותגת" width="564" height="624">
+      <img class="c2" src="/assets/cups/mockups/maccabi.webp" alt="כוס נייר כחולה ממותגת" width="564" height="624">
+      <img class="c1" src="/assets/cups/mockups/harmony.webp" alt="כוס נייר לבנה עם לוגו" width="564" height="624">
+    </div>
+  </div>
+</section>
 
-    <div class="formcard reveal d1" id="quote">
-      <h2>הזמינו עכשיו</h2>
-      <p class="lead">בחרו כמות ועברו ישר להזמנה — תשלום מאובטח. מחיר סופי כולל מע"מ.</p>
+<!-- PRICES -->
+<section class="sec sand">
+  <div class="wrap">
+    <h2>מחיר סופי וברור</h2>
+    <p class="sub2">כולל מע"מ. ההדמיה חינם.</p>
+    <div class="prices">
+      <a class="price" href="/order?qty=500"><div class="q">500 כוסות</div><div class="p"><small>₪</small>500</div><div class="u">₪1.00 לכוס</div></a>
+      <a class="price hot" href="/order?qty=1000"><span class="tag">הכי משתלם</span><div class="q">1,000 כוסות</div><div class="p"><small>₪</small>800</div><div class="u">₪0.80 לכוס</div></a>
+    </div>
+    <p class="pnote">כמויות נוספות: 2,000 יח׳ ₪1,500 · 3,000 יח׳ ₪2,100 · 5,000 יח׳ ₪2,750 · 10,000 יח׳ ₪4,500</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec">
+  <div class="wrap"><h2>כך הכוסות שלכם ייראו</h2><p class="sub2">הדמיות אמיתיות שהכנו ללקוחות בחודש האחרון</p></div>
+  <div class="strip">
+    <figure><img src="/assets/cups/mockups/libi.webp" alt="הדמיית כוס לבית קפה" loading="lazy" width="564" height="624"><figcaption>בתי קפה</figcaption></figure>
+    <figure><img src="/assets/cups/mockups/torah.webp" alt="הדמיית כוס לארגון" loading="lazy" width="564" height="624"><figcaption>עסקים וארגונים</figcaption></figure>
+    <figure><img src="/assets/cups/mockups/hagiga.webp" alt="הדמיית כוס לאירוע" loading="lazy" width="564" height="624"><figcaption>אירועים</figcaption></figure>
+    <figure><img src="/assets/cups/mockups/maccabi.webp" alt="הדמיית כוס בהדפסה צבעונית" loading="lazy" width="564" height="624"><figcaption>הדפסה צבעונית</figcaption></figure>
+    <figure><img src="/assets/cups/mockups/shalma.webp" alt="הדמיית כוס בצבעי המותג" loading="lazy" width="564" height="624"><figcaption>צבעי המותג שלכם</figcaption></figure>
+    <figure><img src="/assets/cups/mockups/harmony.webp" alt="הדמיית כוס עם לוגו" loading="lazy" width="564" height="624"><figcaption>לוגו על רקע לבן</figcaption></figure>
+  </div>
+</section>
+
+<!-- HOW + WHY -->
+<section class="sec sand">
+  <div class="wrap">
+    <h2>איך זה עובד?</h2>
+    <p class="sub2">שלושה צעדים, בלי להתעסק עם מעצב</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">1</div><b>שולחים לוגו</b><span>גם JPG פשוט. אין מעצב? נעזור.</span></div>
+      <div class="card"><div class="ic">2</div><b>מקבלים הדמיה בחינם</b><span>תוך 24 שעות, לפני שמתחילים לייצר.</span></div>
+      <div class="card"><div class="ic">3</div><b>מאשרים ומקבלים</b><span>ייצור 2–14 ימי עסקים, ואז משלוח או איסוף.</span></div>
+    </div>
+    <h2 style="margin-top:46px;">למה אצלנו?</h2>
+    <p class="sub2">&nbsp;</p>
+    <div class="grid4" style="margin-top:-14px;">
+      <div class="card"><b>ייצור ישראלי</b><span>מפעל בבני ברק, מאז 1995</span></div>
+      <div class="card"><b>הדפסה איכותית</b><span>דיגיטלית, ללא הגבלת צבעים</span></div>
+      <div class="card"><b>הדמיה ללא עלות</b><span>רואים לפני שמייצרים</span></div>
+      <div class="card"><b>מ-500 יחידות</b><span>הזמנה קטנה, בלי התחייבות גדולה</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sec" id="order">
+  <div class="wrap">
+    <div class="order" id="quote">
+      <h2>הזמינו כוסות</h2>
+      <p class="sub2" style="margin-bottom:20px;">בחרו כמות ועברו להזמנה. תשלום מאובטח.</p>
       <label for="f-qty">כמות</label>
       <select id="f-qty" name="quantity">
         <option value="">בחרו כמות</option>
@@ -198,34 +255,36 @@
         <option value="100000+">100,000+ יח׳ — הצעת מחיר אישית</option>
       </select>
       <button type="button" class="btn btn-main btn-block btn-lg" id="lpSubmit">להזמנה ←</button>
-      <p class="formnote">הדמיה חינם תוך 24 שעות · ייצור 2–14 ימי עסקים + משלוח (מ-60 ש"ח) · איסוף עצמי חינם<br>שאלות? חייגו <a href="tel:039600550">03-9600550</a> או <a href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p class="or"><a class="btn btn-wa btn-block" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">עוד לא בטוחים? שלחו לוגו בוואטסאפ</a></p>
+      <p class="terms">מחיר סופי כולל מע"מ · משלוח מ-60 ש"ח · איסוף עצמי חינם<br>ייצור 2–14 ימי עסקים מרגע אישור ההזמנה והעיצוב, ואז משלוח</p>
     </div>
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="sec sand">
+  <div class="wrap faq">
+    <h2>שאלות ותשובות</h2>
+    <p class="sub2">&nbsp;</p>
+    <details><summary>מהי הכמות המינימלית?</summary><p>500 כוסות. לכמויות של 100,000 ומעלה נשלחת הצעת מחיר אישית.</p></details>
+    <details><summary>האם אפשר להדפיס לוגו צבעוני?</summary><p>כן. ההדפסה דיגיטלית וללא הגבלת צבעים.</p></details>
+    <details><summary>האם מקבלים הדמיה לפני הייצור?</summary><p>כן, הדמיה חינם תוך 24 שעות. הייצור מתחיל רק אחרי שאישרתם אותה.</p></details>
+    <details><summary>כמה זמן לוקח לייצר?</summary><p>2–14 ימי עסקים מרגע אישור ההזמנה והעיצוב, בהתאם לכמות. לאחר מכן משלוח.</p></details>
+    <details><summary>האם ניתן לקבל משלוח?</summary><p>כן, משלוח מ-60 ש"ח. אפשר גם איסוף עצמי בחינם.</p></details>
+  </div>
+</section>
 
-<!-- MOCKUPS -->
-<section class="sec">
+<!-- FINAL -->
+<section class="final">
   <div class="wrap">
-    <h2>כך הכוסות שלכם ייראו</h2>
-    <p class="sub2">הדמיות אמיתיות שהכנו ללקוחות. ההדמיה שלכם חינם תוך 24 שעות.</p>
-  </div>
-  <div class="strip">
-    <img src="/assets/cups/mockups/harmony.webp" alt="הדמיית כוס נייר עם לוגו" loading="lazy">
-    <img src="/assets/cups/mockups/shalma.webp" alt="הדמיית כוס נייר צבעונית" loading="lazy">
-    <img src="/assets/cups/mockups/libi.webp" alt="הדמיית כוס נייר לבית קפה" loading="lazy">
-    <img src="/assets/cups/mockups/maccabi.webp" alt="הדמיית כוס נייר מעוצבת" loading="lazy">
-    <img src="/assets/cups/mockups/hagiga.webp" alt="הדמיית כוס נייר לאירוע" loading="lazy">
-    <img src="/assets/cups/mockups/torah.webp" alt="הדמיית כוס נייר כהה" loading="lazy">
-  </div>
-  <div class="wrap">
-    <p class="trust">הירקון 39, בני ברק · <a href="tel:039600550">03-9600550</a></p>
-    <div class="cta-row"><a class="btn btn-main btn-lg" href="#quote">הזמינו את הכוסות שלכם ←</a></div>
+    <h2>מוכנים להפוך כל כוס לפרסום של העסק שלכם?</h2>
+    <a class="btn btn-lg" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו וקבלו הדמיה בחינם</a>
   </div>
 </section>
 
 <footer class="foot">
-  אספגיל · רחוב הירקון 39, בני ברק · <a href="tel:039600550">03-9600550</a> · <a href="mailto:sales@aspagil.com">sales@aspagil.com</a><br><a href="/about">אודות</a> · <a href="/customers">לקוחות</a> · <a href="/faq">שאלות נפוצות</a>
+  אספגיל · רחוב הירקון 39, בני ברק · <a href="tel:039600550">03-9600550</a> · <a href="mailto:sales@aspagil.com">sales@aspagil.com</a><br>
+  <a href="/about">אודות</a> · <a href="/customers">לקוחות</a> · <a href="/faq">שאלות נפוצות</a>
 </footer>
 
 <div class="mbar">
