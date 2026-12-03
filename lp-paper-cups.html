@@ -70,7 +70,7 @@
   .hero h1{font-size:3.3rem;line-height:1.08;font-weight:900;letter-spacing:-1.2px;color:var(--brown);margin-bottom:12px;}
   .hero h1 em{font-style:normal;color:var(--accent);}
   .hero .sub{font-size:1.15rem;color:#5c4a3d;margin-bottom:16px;}
-  .from{display:inline-flex;align-items:baseline;gap:10px;background:#fff;border:1px solid #e8dccb;border-radius:14px;padding:10px 18px;color:var(--brown);font-weight:700;margin-bottom:20px;}
+  .from{display:inline-flex;align-items:baseline;gap:10px;padding:0;color:var(--brown);font-weight:700;margin-bottom:20px;}
   .from b{font-size:2.3rem;font-weight:900;line-height:1;}
   .from span:last-child{color:var(--mute);font-size:.88rem;font-weight:600;}
   .facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:22px;color:var(--coffee);font-weight:700;font-size:.9rem;}
@@ -89,22 +89,29 @@
   .order{max-width:760px;margin:0 auto;background:#fff;border-radius:24px;padding:30px 28px;box-shadow:0 20px 50px rgba(59,42,30,.14);}
   .order h2{margin-bottom:20px;}
   .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
-  .opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 6px 14px;border:2px solid #e6dccd;border-radius:16px;cursor:pointer;background:var(--cream);transition:border-color .15s,background .15s;}
+  .opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 6px 14px;border:2px solid transparent;border-radius:16px;cursor:pointer;background:var(--cream);transition:border-color .15s,background .15s;}
   .opt input{position:absolute;opacity:0;pointer-events:none;}
-  .opt.hot{border-color:#dcc2a6;}
+  .opt.hot{background:#F6EEE3;}
   .opt:has(input:checked){border-color:var(--brown);background:#fff;box-shadow:0 0 0 3px rgba(59,42,30,.1);}
   .opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;}
   .opt .tag{position:absolute;top:-10px;background:var(--accent);color:#fff;font-weight:800;font-size:.7rem;padding:2px 10px;border-radius:999px;}
   .opt .q{font-weight:800;color:var(--coffee);font-size:.95rem;}
   .opt .t{font-size:1.75rem;font-weight:900;color:var(--brown);line-height:1.15;}
   .opt .u{color:var(--mute);font-size:.84rem;}
+  .opt .sel{margin-top:10px;font-weight:800;font-size:.82rem;padding:6px 14px;border-radius:999px;border:1.5px solid var(--brown);color:var(--brown);}
+  .opt .sel::before{content:"בחירה";}
+  .opt:has(input:checked) .sel{background:var(--brown);color:#fff;}
+  .opt:has(input:checked) .sel::before{content:"✓ נבחר";}
   .btn-xl{font-size:1.15rem;padding:18px 34px;}
   .btn-block{width:100%;}
-  .terms{text-align:center;color:var(--mute);font-size:.86rem;line-height:1.7;margin-top:14px;}
+  .terms{list-style:none;text-align:center;color:var(--mute);font-size:.86rem;line-height:1.8;margin-top:16px;}
   .terms b{color:var(--brown);}
   .terms a{color:var(--brown);font-weight:800;text-decoration:underline;}
   .trustbar{display:flex;flex-wrap:wrap;gap:0;margin-top:16px;color:var(--mute);font-weight:700;font-size:.88rem;}
-  .trustbar span+span::before{content:"|";margin:0 10px;color:#cdbfae;}
+  .trustbar{gap:6px 16px;}
+  .trustbar span{white-space:nowrap;}
+  .trustbar span::before{content:"✓";margin-left:5px;color:var(--accent);}
+  .galnote{text-align:center;color:var(--mute);font-size:.85rem;font-weight:700;margin-bottom:14px;}
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto;}
   .gal img{aspect-ratio:564/624;object-fit:cover;}
   .gal img{width:100%;height:auto;border-radius:16px;box-shadow:0 8px 22px rgba(59,42,30,.14);cursor:zoom-in;}
@@ -167,13 +174,13 @@
   <div class="wrap">
     <div>
       <h1>כוסות נייר ממותגות <em>עם הלוגו שלכם</em></h1>
-      <p class="sub">הדפסה צבעונית לפי העיצוב שלכם, עם הדמיה חינם תוך 24 שעות לפני הייצור.</p>
+      <p class="sub">הדפסה צבעונית איכותית, לפי העיצוב שלכם.</p>
       <p class="from"><span>500 כוסות</span><b>₪500</b><span>כולל מע"מ</span></p>
       <div class="hero-cta">
         <a class="btn btn-main btn-xl" href="#prices">הזמינו עכשיו</a>
         <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו בוואטסאפ</a>
       </div>
-      <p class="trustbar"><span>מפעל ישראלי</span><span>מאז 1995</span><span>500+ לקוחות פעילים</span></p>
+      <p class="trustbar"><span>מפעל ישראלי מאז 1995 – 31 שנות ניסיון</span><span>500+ לקוחות פעילים</span><span>הדמיה חינם</span></p>
     </div>
     <div class="cups" aria-label="הדמיות של כוסות ממותגות">
       <img class="c3" src="/assets/cups/mockups/shalma.webp" alt="כוס נייר סגולה ממותגת" width="564" height="624">
@@ -189,13 +196,18 @@
     <div class="order">
       <h2>בחרו כמות והזמינו</h2>
       <div class="opts" role="radiogroup" aria-label="כמות">
-        <label class="opt"><input type="radio" name="lpqty" value="500" data-total="500"><span class="q">500 כוסות</span><span class="t">₪500</span><span class="u">₪1.00 לכוס</span></label>
-        <label class="opt hot"><input type="radio" name="lpqty" value="1000" data-total="800" checked><span class="tag">מומלץ</span><span class="q">1,000 כוסות</span><span class="t">₪800</span><span class="u">₪0.80 לכוס</span></label>
-        <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span></label>
-        <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="500" data-total="500"><span class="q">500 כוסות</span><span class="t">₪500</span><span class="u">₪1.00 לכוס</span><span class="sel"></span></label>
+        <label class="opt hot"><input type="radio" name="lpqty" value="1000" data-total="800" checked><span class="tag">מומלץ</span><span class="q">1,000 כוסות</span><span class="t">₪800</span><span class="u">₪0.80 לכוס</span><span class="sel"></span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span><span class="sel"></span></label>
+        <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span><span class="sel"></span></label>
       </div>
       <a class="btn btn-main btn-xl btn-block" id="lpOrder" href="/order?qty=1000">להזמנת 1,000 כוסות · ₪800</a>
-      <p class="terms">המחירים כוללים מע"מ · <b>משלוח בתשלום נוסף</b> (עד 1,000 כוסות 60 ש"ח) · <b>איסוף עצמי מבני ברק חינם</b><br>ייצור 2–14 ימי עסקים מאישור ההדמיה + משלוח עד 6 ימי עסקים · לשתייה חמה בלבד · <a href="/paper-cups#prices">מחירון מלא</a></p>
+      <ul class="terms">
+        <li>מחיר כולל מע"מ · <a href="/paper-cups#prices">מחירון מלא</a></li>
+        <li>הדמיה תוך 24 שעות · ייצור 2–14 ימי עסקים לאחר אישור העיצוב</li>
+        <li>משלוח בתשלום נוסף (עד 1,000 כוסות 60 ש"ח), עד 6 ימי עסקים · איסוף עצמי חינם מבני ברק</li>
+        <li>כוסות 9oz (250 מ"ל) לשתייה חמה בלבד</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -203,13 +215,14 @@
 <!-- GALLERY -->
 <section class="sec">
   <div class="wrap">
+    <p class="galnote">הדמיות שהכנו ללקוחות</p>
     <div class="gal">
-      <img src="/assets/cups/mockups/libi.webp" alt="הדמיית כוס לבית קפה" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/torah.webp" alt="הדמיית כוס לארגון" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/hagiga.webp" alt="הדמיית כוס לאירוע" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/astramed.webp" alt="הדמיית כוס עם לוגו" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/segal.webp" alt="הדמיית כוס למשרד" loading="lazy" width="564" height="624">
-      <img src="/assets/cups/mockups/aishivuk.webp" alt="הדמיית כוס בהדפסה צבעונית" loading="lazy" width="564" height="624">
+      <img src="/assets/cups/mockups/libi.webp" alt="הדמיה: כוס כוס לבית קפה" loading="lazy" width="564" height="624">
+      <img src="/assets/cups/mockups/torah.webp" alt="הדמיה: כוס כוס לארגון" loading="lazy" width="564" height="624">
+      <img src="/assets/cups/mockups/hagiga.webp" alt="הדמיה: כוס כוס לאירוע" loading="lazy" width="564" height="624">
+      <img src="/assets/cups/mockups/astramed.webp" alt="הדמיה: כוס כוס עם לוגו" loading="lazy" width="564" height="624">
+      <img src="/assets/cups/mockups/segal.webp" alt="הדמיה: כוס כוס למשרד" loading="lazy" width="564" height="624">
+      <img src="/assets/cups/mockups/aishivuk.webp" alt="הדמיה: כוס כוס בהדפסה צבעונית" loading="lazy" width="564" height="624">
     </div>
   </div>
 </section>
@@ -220,7 +233,7 @@
     <h2>שאלות נפוצות</h2>
     <details><summary>מהי הכמות המינימלית?</summary><p>500 כוסות. לכמויות מעל 10,000 כוסות נשלחת הצעת מחיר אישית.</p></details>
     <details><summary>איך שולחים לוגו?</summary><p>אפשר להעלות את הקובץ בדף ההזמנה, או לשלוח בוואטסאפ ל-03-9600550 או במייל sales@aspagil.com. גם JPG פשוט מתאים. אין מעצב? נעזור.</p></details>
-    <details><summary>כמה זמן לוקח לקבל את הכוסות?</summary><p>הדמיה חינם תוך 24 שעות, ורק אחרי אישורכם הייצור מתחיל. ייצור 2–14 ימי עסקים מרגע אישור ההזמנה והעיצוב, ואחריו משלוח או איסוף עצמי.</p></details>
+    <details><summary>כמה זמן לוקח לקבל את הכוסות?</summary><p>הייצור מתחיל רק אחרי שאישרתם את ההדמיה. מרגע האישור: ייצור 2–14 ימי עסקים לפי הכמות, ועוד עד 6 ימי עסקים למשלוח. הזמנה דחופה? התקשרו 03-9600550.</p></details>
     <details><summary>כמה עולה המשלוח?</summary><p>המשלוח בתשלום נוסף: עד 1,000 כוסות 60 ש"ח, עד 2,000 – 120 ש"ח, עד 3,000 – 180 ש"ח, עד 5,000 – 250 ש"ח, ומעל 5,000 בתיאום. איסוף עצמי מבני ברק בחינם, בתיאום מראש.</p></details>
   </div>
 </section>
