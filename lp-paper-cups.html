@@ -101,7 +101,8 @@
   .opt .sh{color:var(--coffee);font-size:.76rem;font-weight:600;margin-top:4px;}
   .opt .sel{margin-top:12px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);}
   .opt:has(input:checked) .sel{border:6px solid var(--brown);}
-  .shipline{text-align:center;color:var(--coffee);font-size:.8rem;font-weight:600;line-height:1.6;margin-top:12px;}
+  .shipline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;color:var(--coffee);font-size:.8rem;font-weight:600;line-height:1.6;margin-top:12px;}
+  .shipline span{white-space:nowrap;}
   #lpOrder{margin-top:12px;}
   .terms{list-style:none;text-align:center;color:var(--mute);font-size:.84rem;line-height:1.8;margin-top:14px;}
   .terms a{color:var(--brown);font-weight:700;text-decoration:underline;}
@@ -192,7 +193,7 @@
         <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span><span class="sh">+250 ₪ משלוח</span><span class="sel"></span></label>
         <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span><span class="sh">משלוח בתיאום</span><span class="sel"></span></label>
       </div>
-      <p class="shipline">משלוח: עד 1,000 – 60 ₪ · עד 2,000 – 120 ₪ · עד 3,000 – 180 ₪ · עד 5,000 – 250 ₪ · מעל 5,000 בתיאום · איסוף עצמי חינם</p>
+      <p class="shipline"><span>משלוח: עד 1,000 כוסות 60 ₪</span><span>עד 2,000 – 120 ₪</span><span>עד 3,000 – 180 ₪</span><span>עד 5,000 – 250 ₪</span><span>מעל 5,000 בתיאום</span><span>איסוף עצמי חינם</span></p>
       <a class="btn btn-main btn-block" id="lpOrder" href="/order?qty=1000">להזמנת 1,000 כוסות · ₪800</a>
       <ul class="terms">
         <li>מחיר כולל מע"מ · <a href="/paper-cups#prices">מחירון מלא</a></li>
