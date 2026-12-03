@@ -85,11 +85,9 @@
   /* HERO with photo */
   .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
         background:#111 center/cover no-repeat;
-        background-image:linear-gradient(90deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.18) 48%,rgba(0,0,0,0) 100%),
-                          url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1740&auto=format&fit=crop');}
+        background-image:linear-gradient(120deg,#0d0d0d 0%,#1f1f1f 55%,#3a2a1c 100%);}
   @media(max-width:940px){.hero{min-height:auto;padding:96px 0 44px;
-        background-image:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.26)),
-                          url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1740&auto=format&fit=crop');}}
+        background-image:linear-gradient(180deg,#0d0d0d,#2a2118);}}
   .hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;width:100%;}
   @media(max-width:940px){.hero .wrap{grid-template-columns:1fr;gap:30px;}}
 
@@ -146,6 +144,29 @@
     .mbar .c{background:#111;} .mbar .w{background:var(--wa);}
     body{padding-bottom:54px;}
   }
+
+  /* trust sections */
+  .sec{padding:64px 0;}
+  .sec.gray{background:#f5f5f6;}
+  .sec h2{font-size:2rem;font-weight:900;letter-spacing:-.5px;text-align:center;margin-bottom:8px;}
+  .sec .sub2{text-align:center;color:#6E7074;margin-bottom:34px;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .steps div{background:#fff;border-radius:12px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.06);}
+  .steps b{display:block;font-size:1.15rem;margin-bottom:6px;}
+  .steps span{color:#6E7074;}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .gal figure{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);}
+  .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee;}
+  .gal figcaption{padding:10px 14px;font-weight:700;font-size:.92rem;text-align:center;}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;}
+  .facts div{background:#fff;border-radius:12px;padding:22px 12px;box-shadow:0 6px 20px rgba(0,0,0,.06);}
+  .facts b{display:block;font-size:1.5rem;font-weight:900;}
+  .facts span{color:#6E7074;font-size:.92rem;}
+  .faq details{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.05);}
+  .faq summary{font-weight:800;cursor:pointer;}
+  .faq p{margin-top:10px;color:#444;}
+  .cta-row{text-align:center;margin-top:30px;}
+  @media(max-width:760px){.steps,.gal{grid-template-columns:1fr 1fr;}.steps{grid-template-columns:1fr;}.facts{grid-template-columns:1fr 1fr;}.sec h2{font-size:1.6rem;}}
 </style>
 <script src="/assets/js/attribution.js"></script>
 </head>
@@ -172,12 +193,12 @@
         <a class="btn btn-light btn-lg" href="#quote">הזמינו עכשיו ←</a>
         <a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div class="micro reveal d3"><span class="stars">★★★★★</span> 500+ עסקים מרוצים <span class="dot"></span> ייצור 2-14 יום + משלוח עד 6 ימים</div>
+      <div class="micro reveal d3">מפעל ישראלי מאז 1995 <span class="dot"></span> 500+ לקוחות פעילים <span class="dot"></span> הדמיה חינם תוך 24 שעות</div>
     </div>
 
     <div class="formcard reveal d1" id="quote">
       <h2>הזמינו עכשיו</h2>
-      <p class="lead">בחרו כמות ועברו ישר להזמנה — תשלום מאובטח, או הצעת מחיר לכמויות גדולות.</p>
+      <p class="lead">בחרו כמות ועברו ישר להזמנה — תשלום מאובטח. מחיר סופי כולל מע"מ.</p>
       <label for="f-qty">כמות</label>
       <select id="f-qty" name="quantity">
         <option value="">בחרו כמות</option>
@@ -190,13 +211,71 @@
         <option value="100000+">100,000+ יח׳ — הצעת מחיר אישית</option>
       </select>
       <button type="button" class="btn btn-main btn-block btn-lg" id="lpSubmit">להזמנה ←</button>
-      <p class="formnote">או חייגו <a href="tel:039600550">03-9600550</a></p>
+      <p class="formnote">הדמיה חינם תוך 24 שעות · ייצור 2–14 ימי עסקים + משלוח (מ-60 ש"ח) · איסוף עצמי חינם<br>שאלות? חייגו <a href="tel:039600550">03-9600550</a> או <a href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
   </div>
 </section>
 
+
+<!-- FACTS -->
+<section class="sec">
+  <div class="wrap">
+    <h2>מי אנחנו</h2>
+    <p class="sub2">מפעל להדפסת כוסות נייר בבני ברק — הדפסה, ייצור ומשלוח במקום אחד</p>
+    <div class="facts">
+      <div><b>מאז 1995</b><span>ניסיון של 30 שנה</span></div>
+      <div><b>500+</b><span>לקוחות פעילים</span></div>
+      <div><b>מפעל ישראלי</b><span>הירקון 39, בני ברק</span></div>
+      <div><b>03-9600550</b><span>עונים לטלפון ולוואטסאפ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec gray">
+  <div class="wrap">
+    <h2>3 צעדים וזה אצלכם</h2>
+    <p class="sub2">בלי לצאת מהבית, בלי להתעסק עם מעצב</p>
+    <div class="steps">
+      <div><b>1. שולחים לוגו</b><span>גם JPG פשוט. אין מעצב? נעזור.</span></div>
+      <div><b>2. מאשרים הדמיה</b><span>תוך 24 שעות, חינם. מתחילים לייצר רק אחרי האישור שלכם.</span></div>
+      <div><b>3. מקבלים עד הדלת</b><span>ייצור 2–14 ימי עסקים + משלוח. איסוף עצמי חינם.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec">
+  <div class="wrap">
+    <h2>כוסות אמיתיות שהדפסנו ללקוחות</h2>
+    <p class="sub2">בתי קפה, חברות, אירועים וימי הולדת</p>
+    <div class="gal">
+      <figure><img src="/assets/cups/real-barhoom-blue.webp" alt="כוס נייר ממותגת שהדפסנו למשרד רואי חשבון" loading="lazy"><figcaption>משרד רואי חשבון</figcaption></figure>
+      <figure><img src="/assets/cups/real-klein.webp" alt="כוס נייר ממותגת שהדפסנו למותג אופנה" loading="lazy"><figcaption>מותג אופנה</figcaption></figure>
+      <figure><img src="/assets/cups/real-camp-sunflower.webp" alt="כוס נייר ממותגת שהדפסנו לקייטנת קיץ" loading="lazy"><figcaption>קייטנת קיץ</figcaption></figure>
+      <figure><img src="/assets/cups/real-ae-group.webp" alt="כוס נייר ממותגת שהדפסנו לחברת בנייה ויזמות" loading="lazy"><figcaption>חברת בנייה ויזמות</figcaption></figure>
+      <figure><img src="/assets/cups/real-toda.webp" alt="כוס נייר ממותגת שהדפסנו ליום הולדת משפחתי" loading="lazy"><figcaption>יום הולדת משפחתי</figcaption></figure>
+      <figure><img src="/assets/cups/real-wurth.webp" alt="כוס נייר ממותגת שהדפסנו לחברה" loading="lazy"><figcaption>חברה</figcaption></figure>
+    </div>
+    <div class="cta-row"><a class="btn btn-main btn-lg" href="#quote">הזמינו את הכוסות שלכם ←</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec gray">
+  <div class="wrap faq">
+    <h2>שאלות נפוצות</h2>
+    <p class="sub2">&nbsp;</p>
+    <details><summary>מה המחיר הסופי?</summary><p>המחיר שמופיע בבחירת הכמות הוא סופי וכולל מע"מ: 500 יח׳ ב-500 ש"ח, 1,000 יח׳ ב-800 ש"ח. משלוח מ-60 ש"ח, איסוף עצמי חינם. ההדמיה חינם.</p></details>
+    <details><summary>אין לי לוגו מוכן או מעצב — מה עושים?</summary><p>שולחים לנו מה שיש, גם JPG פשוט, ואנחנו מכינים הדמיה. אפשר גם לחייג 03-9600550 ולהתייעץ.</p></details>
+    <details><summary>מה קורה אחרי ההזמנה?</summary><p>מכינים הדמיה תוך 24 שעות, אתם מאשרים או מבקשים שינויים, ורק אז הייצור מתחיל. ייצור 2–14 ימי עסקים, ואחריו משלוח או איסוף עצמי.</p></details>
+    <details><summary>למה מינימום 500 כוסות?</summary><p>500 כוסות הוא המינימום שלנו, כדי שעסקים קטנים יוכלו להתחיל בלי להתחייב לכמות גדולה. לכמויות של 100,000 ומעלה נשלחת הצעת מחיר אישית.</p></details>
+    <div class="cta-row"><a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">שאלה? WhatsApp</a></div>
+  </div>
+</section>
+
 <footer class="foot">
-  אספגיל · רחוב הירקון 39, בני ברק · <a href="tel:039600550">03-9600550</a> · <a href="mailto:sales@aspagil.com">sales@aspagil.com</a>
+  אספגיל · רחוב הירקון 39, בני ברק · <a href="tel:039600550">03-9600550</a> · <a href="mailto:sales@aspagil.com">sales@aspagil.com</a><br><a href="/about">אודות</a> · <a href="/customers">לקוחות</a> · <a href="/faq">שאלות נפוצות</a>
 </footer>
 
 <div class="mbar">
@@ -211,7 +290,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const qtySel=document.getElementById('f-qty'),lpBtn=document.getElementById('lpSubmit');
 lpBtn.addEventListener('click',()=>{
   const q=qtySel.value;
-  window.location.href='/contact'+(q?('?qty='+encodeURIComponent(q)):'')+'#quote';
+  if(q==='100000+'){window.location.href='/contact?qty='+encodeURIComponent(q)+'#quote';return;}
+  window.location.href='/order'+(q?('?qty='+encodeURIComponent(q)):'');
 });
 </script>
 </body>
