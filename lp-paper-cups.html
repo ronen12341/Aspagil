@@ -145,28 +145,16 @@
     body{padding-bottom:54px;}
   }
 
-  /* trust sections */
-  .sec{padding:64px 0;}
-  .sec.gray{background:#f5f5f6;}
-  .sec h2{font-size:2rem;font-weight:900;letter-spacing:-.5px;text-align:center;margin-bottom:8px;}
-  .sec .sub2{text-align:center;color:#6E7074;margin-bottom:34px;}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .steps div{background:#fff;border-radius:12px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.06);}
-  .steps b{display:block;font-size:1.15rem;margin-bottom:6px;}
-  .steps span{color:#6E7074;}
-  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .gal figure{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);}
-  .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee;}
-  .gal figcaption{padding:10px 14px;font-weight:700;font-size:.92rem;text-align:center;}
-  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;}
-  .facts div{background:#fff;border-radius:12px;padding:22px 12px;box-shadow:0 6px 20px rgba(0,0,0,.06);}
-  .facts b{display:block;font-size:1.5rem;font-weight:900;}
-  .facts span{color:#6E7074;font-size:.92rem;}
-  .faq details{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.05);}
-  .faq summary{font-weight:800;cursor:pointer;}
-  .faq p{margin-top:10px;color:#444;}
-  .cta-row{text-align:center;margin-top:30px;}
-  @media(max-width:760px){.steps,.gal{grid-template-columns:1fr 1fr;}.steps{grid-template-columns:1fr;}.facts{grid-template-columns:1fr 1fr;}.sec h2{font-size:1.6rem;}}
+  /* mockups */
+  .sec{padding:44px 0 36px;}
+  .sec h2{font-size:1.8rem;font-weight:900;letter-spacing:-.5px;text-align:center;margin-bottom:6px;}
+  .sec .sub2{text-align:center;color:#6E7074;margin-bottom:22px;}
+  .strip{display:flex;gap:14px;overflow-x:auto;padding:4px 26px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+  .strip img{flex:0 0 auto;height:260px;width:auto;border-radius:12px;scroll-snap-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);}
+  .trust{text-align:center;color:#444;font-weight:600;font-size:.95rem;margin-top:18px;}
+  .trust a{font-weight:800;}
+  .cta-row{text-align:center;margin-top:22px;}
+  @media(max-width:760px){.sec h2{font-size:1.5rem;}.strip img{height:230px;}}
 </style>
 <script src="/assets/js/attribution.js"></script>
 </head>
@@ -190,7 +178,6 @@
       <h1 class="reveal d1">כל כוס היא<br><em>שלט פרסום</em> של המותג שלכם</h1>
       <p class="sub reveal d2">הדפסה דיגיטלית של הלוגו שלכם על כוסות נייר — מ-500 יחידות, ללא הגבלת צבעים.</p>
       <div class="hero-cta reveal d2">
-        <a class="btn btn-light btn-lg" href="#quote">הזמינו עכשיו ←</a>
         <a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="micro reveal d3">מפעל ישראלי מאז 1995 <span class="dot"></span> 500+ לקוחות פעילים <span class="dot"></span> הדמיה חינם תוך 24 שעות</div>
@@ -217,60 +204,23 @@
 </section>
 
 
-<!-- FACTS -->
+<!-- MOCKUPS -->
 <section class="sec">
   <div class="wrap">
-    <h2>מי אנחנו</h2>
-    <p class="sub2">מפעל להדפסת כוסות נייר בבני ברק — הדפסה, ייצור ומשלוח במקום אחד</p>
-    <div class="facts">
-      <div><b>מאז 1995</b><span>ניסיון של 30 שנה</span></div>
-      <div><b>500+</b><span>לקוחות פעילים</span></div>
-      <div><b>מפעל ישראלי</b><span>הירקון 39, בני ברק</span></div>
-      <div><b>03-9600550</b><span>עונים לטלפון ולוואטסאפ</span></div>
-    </div>
+    <h2>כך הכוסות שלכם ייראו</h2>
+    <p class="sub2">הדמיות אמיתיות שהכנו ללקוחות. ההדמיה שלכם חינם תוך 24 שעות.</p>
   </div>
-</section>
-
-<!-- STEPS -->
-<section class="sec gray">
-  <div class="wrap">
-    <h2>3 צעדים וזה אצלכם</h2>
-    <p class="sub2">בלי לצאת מהבית, בלי להתעסק עם מעצב</p>
-    <div class="steps">
-      <div><b>1. שולחים לוגו</b><span>גם JPG פשוט. אין מעצב? נעזור.</span></div>
-      <div><b>2. מאשרים הדמיה</b><span>תוך 24 שעות, חינם. מתחילים לייצר רק אחרי האישור שלכם.</span></div>
-      <div><b>3. מקבלים עד הדלת</b><span>ייצור 2–14 ימי עסקים + משלוח. איסוף עצמי חינם.</span></div>
-    </div>
+  <div class="strip">
+    <img src="/assets/cups/mockups/harmony.webp" alt="הדמיית כוס נייר עם לוגו" loading="lazy">
+    <img src="/assets/cups/mockups/shalma.webp" alt="הדמיית כוס נייר צבעונית" loading="lazy">
+    <img src="/assets/cups/mockups/libi.webp" alt="הדמיית כוס נייר לבית קפה" loading="lazy">
+    <img src="/assets/cups/mockups/maccabi.webp" alt="הדמיית כוס נייר מעוצבת" loading="lazy">
+    <img src="/assets/cups/mockups/hagiga.webp" alt="הדמיית כוס נייר לאירוע" loading="lazy">
+    <img src="/assets/cups/mockups/torah.webp" alt="הדמיית כוס נייר כהה" loading="lazy">
   </div>
-</section>
-
-<!-- GALLERY -->
-<section class="sec">
   <div class="wrap">
-    <h2>כוסות אמיתיות שהדפסנו ללקוחות</h2>
-    <p class="sub2">בתי קפה, חברות, אירועים וימי הולדת</p>
-    <div class="gal">
-      <figure><img src="/assets/cups/real-barhoom-blue.webp" alt="כוס נייר ממותגת שהדפסנו למשרד רואי חשבון" loading="lazy"><figcaption>משרד רואי חשבון</figcaption></figure>
-      <figure><img src="/assets/cups/real-klein.webp" alt="כוס נייר ממותגת שהדפסנו למותג אופנה" loading="lazy"><figcaption>מותג אופנה</figcaption></figure>
-      <figure><img src="/assets/cups/real-camp-sunflower.webp" alt="כוס נייר ממותגת שהדפסנו לקייטנת קיץ" loading="lazy"><figcaption>קייטנת קיץ</figcaption></figure>
-      <figure><img src="/assets/cups/real-ae-group.webp" alt="כוס נייר ממותגת שהדפסנו לחברת בנייה ויזמות" loading="lazy"><figcaption>חברת בנייה ויזמות</figcaption></figure>
-      <figure><img src="/assets/cups/real-toda.webp" alt="כוס נייר ממותגת שהדפסנו ליום הולדת משפחתי" loading="lazy"><figcaption>יום הולדת משפחתי</figcaption></figure>
-      <figure><img src="/assets/cups/real-wurth.webp" alt="כוס נייר ממותגת שהדפסנו לחברה" loading="lazy"><figcaption>חברה</figcaption></figure>
-    </div>
+    <p class="trust">הירקון 39, בני ברק · <a href="tel:039600550">03-9600550</a></p>
     <div class="cta-row"><a class="btn btn-main btn-lg" href="#quote">הזמינו את הכוסות שלכם ←</a></div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec gray">
-  <div class="wrap faq">
-    <h2>שאלות נפוצות</h2>
-    <p class="sub2">&nbsp;</p>
-    <details><summary>מה המחיר הסופי?</summary><p>המחיר שמופיע בבחירת הכמות הוא סופי וכולל מע"מ: 500 יח׳ ב-500 ש"ח, 1,000 יח׳ ב-800 ש"ח. משלוח מ-60 ש"ח, איסוף עצמי חינם. ההדמיה חינם.</p></details>
-    <details><summary>אין לי לוגו מוכן או מעצב — מה עושים?</summary><p>שולחים לנו מה שיש, גם JPG פשוט, ואנחנו מכינים הדמיה. אפשר גם לחייג 03-9600550 ולהתייעץ.</p></details>
-    <details><summary>מה קורה אחרי ההזמנה?</summary><p>מכינים הדמיה תוך 24 שעות, אתם מאשרים או מבקשים שינויים, ורק אז הייצור מתחיל. ייצור 2–14 ימי עסקים, ואחריו משלוח או איסוף עצמי.</p></details>
-    <details><summary>למה מינימום 500 כוסות?</summary><p>500 כוסות הוא המינימום שלנו, כדי שעסקים קטנים יוכלו להתחיל בלי להתחייב לכמות גדולה. לכמויות של 100,000 ומעלה נשלחת הצעת מחיר אישית.</p></details>
-    <div class="cta-row"><a class="btn btn-wa btn-lg" href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener">שאלה? WhatsApp</a></div>
   </div>
 </section>
 
