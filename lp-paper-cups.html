@@ -69,7 +69,9 @@
 
   /* hero */
   .hero{padding:28px 0 36px;}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  .hero .wrap{max-width:720px;text-align:center;}
+  .hero-cta,.trust{justify-content:center;}
+  .hero-cta{display:flex;}
   .hero h1{font-size:3rem;line-height:1.1;font-weight:800;letter-spacing:-1px;color:var(--brown);}
   .hero .sub{font-size:1.1rem;color:#5c4a3d;margin-top:10px;}
   .from{display:flex;align-items:baseline;gap:8px;margin-top:20px;color:var(--brown);}
@@ -124,7 +126,7 @@
 
   @media(max-width:860px){
     .hero{padding:20px 0 28px;}
-    .hero .wrap{grid-template-columns:1fr;gap:22px;}
+    
     .hero h1{font-size:2rem;}
     .hero .sub{font-size:1rem;margin-top:8px;}
     .from{margin-top:16px;} .from b{font-size:1.9rem;}
@@ -166,14 +168,12 @@
     <div>
       <h1>כוסות נייר ממותגות עם הלוגו שלכם</h1>
       <p class="sub">הדפסה איכותית, הדמיה חינם תוך 24 שעות</p>
-      <p class="from"><span>500 כוסות</span><b>₪500</b><span>כולל מע"מ</span></p>
       <div class="hero-cta">
         <a class="btn btn-main" href="#prices">הזמינו עכשיו</a>
         <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו בוואטסאפ</a>
       </div>
       <p class="trust"><span>מפעל ישראלי מאז 1995</span><span>500+ לקוחות</span></p>
     </div>
-    <div class="hero-img"><img src="/assets/cups/mockups/hero-harmony.webp" alt="הדמיה: כוס נייר ממותגת עם לוגו" width="940" height="1040" fetchpriority="high"></div>
   </div>
 </section>
 
