@@ -106,6 +106,7 @@
           <input type="checkbox" id="botcheck" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
           <h3>פרטי הזמנה</h3>
+          <p style="font-size:.85rem;color:var(--gray-700);margin:-4px 0 10px;">שדות המסומנים ב-* הם חובה. מחיר הכוסות, המשלוח והסה"כ יוצגו לפני התשלום.</p>
           <div class="form-group">
             <label for="c-qty" style="font-weight:700;">כמות (מחיר סופי כולל מע"מ)</label>
             <select id="c-qty" name="quantity" required style="border-color:var(--orange);">
@@ -120,7 +121,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label style="font-weight:700;">הלוגו או העיצוב שלכם</label>
+            <label style="font-weight:700;">הלוגו או העיצוב שלכם <span style="font-weight:500;color:var(--gray-700);">(לא חובה)</span></label>
             <div style="background:#FFF4E5;border-right:4px solid var(--orange);padding:14px;border-radius:10px;margin:6px 0 12px;color:#111;">
               <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px;">🎨 עצבו בעצמכם — פשוט וקל</div>
               <div style="font-size:0.95rem;margin-bottom:10px;">הורידו מלבן ריק בגודל <b>רוחב 165 × גובה 83 מ"מ</b>, שימו בו את הלוגו או כל עיצוב, וצרפו כאן למטה.</div>
@@ -146,16 +147,16 @@
                 <button type="button" id="c-artwork-remove" style="margin-top:8px;background:transparent;border:none;color:#C03;font-size:0.85rem;cursor:pointer;text-decoration:underline;">הסר קובץ</button>
               </div>
             </div>
-            <small style="display:block;margin-top:8px;color:var(--gray-700);font-size:0.85rem;">אין עיצוב? צרפו רק לוגו — נעצב בשבילכם ונשלח הדמיה לאישור תוך 24 שעות, חינם.</small>
+            <small style="display:block;margin-top:8px;color:var(--gray-700);font-size:0.85rem;">אין עיצוב? צרפו רק לוגו — נעצב בשבילכם ונשלח הדמיה לאישור תוך 24 שעות, חינם.<br><b>אפשר גם להזמין בלי קובץ</b> ולשלוח את הלוגו אחר כך ב<a href="https://api.whatsapp.com/send?phone=97239600550" target="_blank" rel="noopener" style="color:var(--orange-deep);font-weight:700;">וואטסאפ</a> או במייל sales@aspagil.com.</small>
           </div>
 
           <div class="form-row">
-            <div class="form-group"><label for="c-name">שם</label><input id="c-name" type="text" name="name" required></div>
-            <div class="form-group"><label for="c-phone">טלפון</label><input id="c-phone" type="tel" name="phone" required></div>
+            <div class="form-group"><label for="c-name">שם *</label><input id="c-name" type="text" name="name" required></div>
+            <div class="form-group"><label for="c-phone">טלפון *</label><input id="c-phone" type="tel" name="phone" required></div>
           </div>
-          <div class="form-group"><label for="c-email">דוא"ל</label><input id="c-email" type="email" name="email" required></div>
+          <div class="form-group"><label for="c-email">דוא"ל *</label><input id="c-email" type="email" name="email" required></div>
           <div class="form-row">
-            <div class="form-group"><label for="c-invoice-name">שם לחשבונית</label><input id="c-invoice-name" type="text" name="invoice_name" required></div>
+            <div class="form-group"><label for="c-invoice-name">שם לחשבונית *</label><input id="c-invoice-name" type="text" name="invoice_name" required></div>
             <div class="form-group"><label for="c-tax-id" id="c-tax-id-label">מספר ח.פ / ת.ז (לא חובה מתחת ל-5,000 ש"ח)</label><input id="c-tax-id" type="text" name="tax_id" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" placeholder="9 ספרות" title="מספר ח.פ או ת.ז — 9 ספרות"></div>
           </div>
 
@@ -182,13 +183,13 @@
             <input type="hidden" id="c-address" name="address">
             <div style="font-weight:700;margin-bottom:.5rem">כתובת למשלוח</div>
             <div class="form-row">
-              <div class="form-group"><label for="c-city">עיר</label><input id="c-city" type="text" autocomplete="address-level2" required></div>
-              <div class="form-group"><label for="c-street">רחוב</label><input id="c-street" type="text" autocomplete="address-line1" required></div>
+              <div class="form-group"><label for="c-city">עיר *</label><input id="c-city" type="text" autocomplete="address-level2" required></div>
+              <div class="form-group"><label for="c-street">רחוב *</label><input id="c-street" type="text" autocomplete="address-line1" required></div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem">
-              <div class="form-group"><label for="c-house">מס' בית</label><input id="c-house" type="text" inputmode="numeric" required></div>
-              <div class="form-group"><label for="c-floor">קומה</label><input id="c-floor" type="text" inputmode="numeric"></div>
-              <div class="form-group"><label for="c-apt">דירה</label><input id="c-apt" type="text" inputmode="numeric"></div>
+              <div class="form-group"><label for="c-house">מס' בית *</label><input id="c-house" type="text" inputmode="numeric" required></div>
+              <div class="form-group"><label for="c-floor">קומה (לא חובה)</label><input id="c-floor" type="text" inputmode="numeric"></div>
+              <div class="form-group"><label for="c-apt">דירה (לא חובה)</label><input id="c-apt" type="text" inputmode="numeric"></div>
             </div>
           </div>
           <div id="c-pickup-note" style="display:none;background:#F1F2F4;border-right:4px solid var(--orange);padding:12px 14px;border-radius:8px;margin-bottom:1.2rem;font-size:0.9rem;color:#111111">
@@ -881,6 +882,13 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
       btn.innerHTML = originalHtml;
     }
   });
+
+  // Convenience: prefill invoice name from the contact name (only when still empty)
+  (function(){
+    var n=document.getElementById('c-name'), inv=document.getElementById('c-invoice-name');
+    if(!n||!inv) return;
+    n.addEventListener('blur',function(){ if(!inv.value.trim() && n.value.trim()) inv.value=n.value.trim(); });
+  })();
 
   // Prevent native form submit
   if (form) form.addEventListener('submit', function(e){ e.preventDefault(); btn && btn.click(); });

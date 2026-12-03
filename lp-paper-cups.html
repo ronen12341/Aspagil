@@ -85,7 +85,7 @@
   .sec.sand{background:var(--sand);}
   .sec h2{font-size:1.7rem;font-weight:900;letter-spacing:-.5px;text-align:center;color:var(--brown);margin-bottom:18px;}
 
-  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;margin:0 auto;}
+  .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:0 auto;}
   .price{position:relative;background:#fff;border-radius:20px;padding:24px 16px;text-align:center;box-shadow:0 10px 28px rgba(59,42,30,.1);border:2px solid transparent;}
   .price.hot{border-color:var(--accent);}
   .price .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:800;font-size:.74rem;padding:3px 12px;border-radius:999px;white-space:nowrap;}
@@ -129,7 +129,7 @@
     .cups{height:250px;}
     .cups .c2{top:44px;} .cups .c3{top:58px;}
     .ben b{font-size:.78rem;} .ben div{padding:12px 4px;} .sec{padding:28px 0;} .sec h2{font-size:1.35rem;margin-bottom:14px;}
-    .prices{gap:8px;} .price{padding:16px 4px;border-radius:16px;} .price .p{font-size:1.7rem;} .price .p small{font-size:.9rem;} .price .q{font-size:.85rem;} .price .u{font-size:.78rem;} .price .pick{padding:8px 12px;font-size:.82rem;} .price .tag{font-size:.66rem;padding:3px 8px;}
+    .prices{grid-template-columns:1fr 1fr;gap:10px;} .price{padding:16px 6px;border-radius:16px;} .price .p{font-size:2rem;} .price .q{font-size:.9rem;} .price .u{font-size:.84rem;} .price .pick{padding:9px 16px;font-size:.88rem;} .price .tag{font-size:.7rem;padding:3px 10px;}
     .gal{grid-template-columns:1fr 1fr;gap:10px;}
     .mbar{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;box-shadow:0 -3px 16px rgba(0,0,0,.25);}
     .mbar a{padding:10px 16px;text-align:center;font-weight:800;color:#fff;display:flex;flex-direction:column;justify-content:center;min-height:56px;}
@@ -155,9 +155,9 @@
     <div>
       <h1>כוסות נייר ממותגות <em>עם הלוגו שלכם</em></h1>
       <p class="sub">הדמיה חינם תוך 24 שעות · מפעל ישראלי מאז 1995</p>
-      <p class="from">500 כוסות ב-<b>₪500</b> · כולל מע"מ</p>
+      <p class="from">500 כוסות ב-<b>₪500</b> כולל מע"מ</p>
       <div class="hero-cta">
-        <a class="btn btn-main" href="/order">הזמינו כוסות עכשיו</a>
+        <a class="btn btn-main" href="/order">הזמינו עכשיו</a>
         <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=97239600550&text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%9C%D7%9B%D7%95%D7%A1%D7%95%D7%AA%20%D7%9E%D7%9E%D7%95%D7%AA%D7%92%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">שלחו לוגו בוואטסאפ</a>
       </div>
     </div>
@@ -175,10 +175,11 @@
     <h2>בחרו כמות</h2>
     <div class="prices">
       <a class="price" href="/order?qty=500"><div class="q">500 כוסות</div><div class="p"><small>₪</small>500</div><div class="u">₪1.00 לכוס</div><span class="pick">להזמנה</span></a>
-      <a class="price hot" href="/order?qty=1000"><span class="tag">חיסכון 20%</span><div class="q">1,000 כוסות</div><div class="p"><small>₪</small>800</div><div class="u">₪0.80 לכוס</div><span class="pick">להזמנה</span></a>
-      <a class="price" href="/order?qty=5000"><span class="tag">חיסכון 45%</span><div class="q">5,000 כוסות</div><div class="p"><small>₪</small>2,750</div><div class="u">₪0.55 לכוס</div><span class="pick">להזמנה</span></a>
+      <a class="price hot" href="/order?qty=1000"><span class="tag">מומלץ</span><div class="q">1,000 כוסות</div><div class="p"><small>₪</small>800</div><div class="u">₪0.80 לכוס</div><span class="pick">להזמנה</span></a>
+      <a class="price" href="/order?qty=5000"><div class="q">5,000 כוסות</div><div class="p"><small>₪</small>2,750</div><div class="u">₪0.55 לכוס</div><span class="pick">להזמנה</span></a>
+      <a class="price" href="/order?qty=10000"><div class="q">10,000 כוסות</div><div class="p"><small>₪</small>4,500</div><div class="u">₪0.45 לכוס</div><span class="pick">להזמנה</span></a>
     </div>
-    <p class="pnote">מחיר סופי כולל מע"מ · משלוח בתשלום נוסף (מ-60 ש"ח), איסוף עצמי חינם · הכוסות לשתייה חמה בלבד · <a href="/order">לצפייה במחירון המלא</a></p>
+    <p class="pnote">המחירים כוללים מע"מ. משלוח בתשלום נוסף. הכוסות לשתייה חמה בלבד. <a href="/paper-cups#prices">מחירון מלא</a></p>
   </div>
 </section>
 
@@ -211,10 +212,10 @@
 <section class="sec sand">
   <div class="wrap faq">
     <h2>שאלות נפוצות</h2>
-    <details><summary>מהי הכמות המינימלית?</summary><p>500 כוסות. לכמויות של 100,000 ומעלה נשלחת הצעת מחיר אישית.</p></details>
+    <details><summary>מהי הכמות המינימלית?</summary><p>500 כוסות. לכמויות מעל 10,000 כוסות נשלחת הצעת מחיר אישית.</p></details>
     <details><summary>איך שולחים לוגו?</summary><p>אפשר להעלות את הקובץ בדף ההזמנה, או לשלוח בוואטסאפ ל-03-9600550 או במייל sales@aspagil.com. גם JPG פשוט מתאים. אין מעצב? נעזור.</p></details>
     <details><summary>כמה זמן לוקח לקבל את הכוסות?</summary><p>הדמיה חינם תוך 24 שעות, ורק אחרי אישורכם הייצור מתחיל. ייצור 2–14 ימי עסקים מרגע אישור ההזמנה והעיצוב, ואחריו משלוח או איסוף עצמי.</p></details>
-    <details><summary>כמה עולה המשלוח?</summary><p>המשלוח בתשלום נוסף ומתחיל מ-60 ש"ח. איסוף עצמי בחינם.</p></details>
+    <details><summary>כמה עולה המשלוח?</summary><p>המשלוח בתשלום נוסף: עד 1,000 כוסות 60 ש"ח, עד 2,000 – 120 ש"ח, עד 3,000 – 180 ש"ח, עד 5,000 – 250 ש"ח, ומעל 5,000 בתיאום. איסוף עצמי מבני ברק בחינם, בתיאום מראש.</p></details>
   </div>
 </section>
 
