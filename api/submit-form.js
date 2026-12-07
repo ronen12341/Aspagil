@@ -150,7 +150,7 @@ function buildAutoReplyHtml(customerName, orderId) {
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#ffffff;border:1px solid #e0e0e0;">
 <tr><td align="center" style="background:#b85a00;color:#ffffff;padding:24px;direction:rtl;">
 <div style="font-size:22px;font-weight:bold;">חברת אספגיל</div>
-<div style="font-size:14px;margin-top:6px;color:#ffe8d0;">מפעל ישראלי להדפסה על כוסות נייר וקרטון</div>
+<div style="font-size:14px;margin-top:6px;color:#ffe8d0;">מפעל ישראלי להדפסה על כוסות קרטון</div>
 </td></tr>
 <tr><td align="right" style="padding:24px;color:#1a1a1a;line-height:1.7;font-size:15px;direction:rtl;">
 <p style="margin:0 0 12px;">${greet}</p>
