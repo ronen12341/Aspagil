@@ -50,28 +50,26 @@
       ✅
     </div>
 
-    <h1 style="color:var(--orange)">ההזמנה התקבלה!</h1>
-    <p style="font-size:1.1rem;color:var(--gray-700);margin-bottom:2rem">
+    <h1 id="okTitle" style="color:var(--orange)">ההזמנה התקבלה!</h1>
+    <p id="okText" style="font-size:1.1rem;color:var(--gray-700);margin-bottom:2rem">
       תודה — קיבלנו את ההזמנה שלכם בהצלחה.<br>
       נחזור אליכם בהקדם עם אישור ופרטי משלוח.
     </p>
 
-    <div id="bankBox" style="display:none;background:#ecfeff;border:2px solid #0e7490;border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:right">
-      <h3 style="margin:0 0 .6rem;color:#0e7490">🏦 לתשלום בהעברה בנקאית</h3>
-      <p style="margin:0 0 .6rem;font-size:1.05rem">סכום להעברה: <strong id="bankAmount"></strong> ש"ח</p>
-      <table style="width:100%;border-collapse:collapse;line-height:2">
-        <tr><td style="color:#555">בנק</td><td><strong>הפועלים (12)</strong></td></tr>
-        <tr><td style="color:#555">סניף</td><td><strong>532</strong></td></tr>
-        <tr><td style="color:#555">מספר חשבון</td><td><strong>556666</strong></td></tr>
-        <tr><td style="color:#555">על שם</td><td><strong>אספגיל בע"מ</strong></td></tr>
-        <tr><td style="color:#555">מספר הזמנה (לכתוב בהערות)</td><td><strong id="bankOrder"></strong></td></tr>
-      </table>
-      <p style="margin:.8rem 0 0;font-size:.9rem;color:#444">ההזמנה תיכנס לייצור לאחר קליטת ההעברה בחשבון. הפרטים נשלחו גם למייל שלכם (אם מילאתם כתובת מייל).</p>
+    <div id="bankBox" style="display:none;background:#ecfeff;border:2px solid #0e7490;border-radius:16px;padding:1.2rem 1.3rem;margin-bottom:1.5rem;text-align:right">
+      <div style="font-size:1.05rem;margin-bottom:.4rem">סכום להעברה</div>
+      <div style="font-size:2rem;font-weight:800;color:#0e7490;margin-bottom:.6rem"><span id="bankAmount"></span> ש"ח</div>
+      <div style="font-weight:700;margin-bottom:.2rem">🏦 פרטי החשבון</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #b6e3ea"><span style="color:#555">בנק</span><strong style="white-space:nowrap">הפועלים (12)</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #b6e3ea"><span style="color:#555">סניף</span><strong style="white-space:nowrap">532</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #b6e3ea"><span style="color:#555">חשבון</span><strong style="white-space:nowrap">556666</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #b6e3ea"><span style="color:#555">על שם</span><strong style="white-space:nowrap">אספגיל בע"מ</strong></div>
+      <div style="padding:10px 0 2px"><div style="color:#555;font-size:.9rem">מספר הזמנה — לכתוב בהערות ההעברה</div><div id="bankOrder" style="font-weight:800;font-size:1.15rem;direction:ltr;text-align:right"></div></div>
     </div>
 
     <div style="background:var(--gray-50);border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:right">
       <h3 style="margin-bottom:1rem">מה קורה עכשיו?</h3>
-      <ol style="margin:0;padding-right:1.2rem;color:var(--gray-700);line-height:2">
+      <ol id="stepsList" style="margin:0;padding-right:1.2rem;color:var(--gray-700);line-height:2">
         <li>קיבלנו את ההזמנה שלכם ואנחנו מכינים אותה</li>
         <li>נצור עמכם קשר תוך יום עסקים לאישור סופי</li>
         <li>לאחר האישור — ייצור 2–14 ימי עסקים (תלוי בכמות) + משלוח עד 6 ימי עסקים</li>
@@ -100,6 +98,9 @@
     document.getElementById('bankAmount').textContent = Number(info.total).toLocaleString('he-IL');
     document.getElementById('bankOrder').textContent = info.orderId;
     document.getElementById('bankBox').style.display = '';
+    document.getElementById('okTitle').textContent = 'ההזמנה התקבלה – נותר להעביר את התשלום';
+    document.getElementById('okText').innerHTML = 'הפרטים נשלחו גם למייל שלכם (אם מילאתם כתובת).';
+    document.getElementById('stepsList').innerHTML = '<li>מעבירים את הסכום לחשבון, עם מספר ההזמנה בהערות</li><li>אנחנו מאשרים כשההעברה נקלטת</li><li>ייצור 2–14 ימי עסקים (תלוי בכמות) + משלוח עד 6 ימי עסקים</li>';
   } catch (e) {}
 })();
 </script>
