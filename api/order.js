@@ -49,6 +49,8 @@ function buildEmailHtml(orderId, body) {
   const gclid = body.gclid;
   const paymentBadge = paymentMethod === "online"
     ? `<span style="display:inline-block;background:#16a34a;color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;">💳 תשלום אונליין — הלקוח מועבר לסומיט</span>`
+    : paymentMethod === "bank"
+    ? `<span style="display:inline-block;background:#0e7490;color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;">🏦 העברה בנקאית (פועלים) — ממתין להעברה, לא להתחיל ייצור לפני שהכסף נכנס</span>`
     : `<span style="display:inline-block;background:#C8922A;color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;">📞 הצעת מחיר — יש ליצור קשר עם הלקוח</span>`;
 
   const fulfillmentBadge = isPickup
@@ -262,6 +264,11 @@ export default async function handler(req, res) {
     // a normal, price-verified order.
     body.hasUnpricedItems = body.items.some((i) => i.priceNumeric === undefined || i.priceNumeric === null);
 
+    // Bank transfer only makes sense for a fully-priced order; anything else
+    // falls back to the normal quote handling.
+    const isBank = paymentMethod === "bank" && !body.hasUnpricedItems && body.totalPrice > 0;
+    body.paymentMethod = isBank ? "bank" : paymentMethod;
+
     const orderId = generateOrderId();
     const html = buildEmailHtml(orderId, body);
     const subject = `🛒 הזמנה חדשה ${orderId} — ${customer.name} [${shortSource(normalizeAttribution(body.attribution, body.gclid))}]`;
@@ -286,7 +293,10 @@ export default async function handler(req, res) {
 <h2 style="color:#C8922A;margin-top:0;">תודה על הזמנתכם — אספגיל</h2>
 <p>שלום ${escapeHtml(customer.name)},</p>
 <p>קיבלנו את ההזמנה שלכם בהצלחה (מספר הזמנה: <strong>${orderId}</strong>).</p>
-<p>נחזור אליכם תוך יום עסקים עם אישור סופי ופרטי משלוח.</p>
+${isBank ? `<div style="border:2px solid #0e7490;border-radius:10px;padding:14px 16px;margin:14px 0;background:#ecfeff;">
+<p style="margin:0 0 6px;font-weight:bold;">לתשלום בהעברה בנקאית — סכום להעברה: ${body.totalPrice.toLocaleString("he-IL")} ש"ח</p>
+<p style="margin:0;line-height:1.8;">בנק הפועלים (12) · סניף 532 · חשבון 556666<br>על שם: <strong>אספגיל בע"מ</strong><br>בהערות ההעברה יש לציין את מספר ההזמנה <strong>${orderId}</strong>.<br>ההזמנה תיכנס לייצור לאחר קליטת ההעברה בחשבון.</p>
+</div>` : `<p>נחזור אליכם תוך יום עסקים עם אישור סופי ופרטי משלוח.</p>`}
 <p>לשאלות: <a href="tel:039600550" style="color:#C8922A;">03-9600550</a></p>
 <p style="margin-top:24px;">בברכה,<br><strong>צוות אספגיל</strong></p>
 </div></body></html>`;
@@ -308,14 +318,14 @@ export default async function handler(req, res) {
 
     try {
       const itemsTxt = (items || []).map((it) => `• ${it.name || it.title || it.product || "פריט"}${it.quantity || it.qty ? " x" + (it.quantity || it.qty) : ""}`).join("\n");
-      const waText = `🛒 הזמנה חדשה באספגיל (כוסות)\nמספר: ${orderId}\nשם: ${customer.name}\nטלפון: ${customer.phone}\n${itemsTxt}\nסה"כ: ${body.totalPrice ? body.totalPrice + " ש\"ח" : "לפי הצעה"}`;
+      const waText = `🛒 הזמנה חדשה באספגיל (כוסות)\nמספר: ${orderId}\nשם: ${customer.name}\nטלפון: ${customer.phone}\n${itemsTxt}\n${isBank ? "🏦 העברה בנקאית — ממתין להעברה\n" : ""}סה"כ: ${body.totalPrice ? body.totalPrice + " ש\"ח" : "לפי הצעה"}`;
       // await so the serverless function isn't frozen before the request leaves
       await sendWhatsApp(waText);
     } catch (err) {
       console.error("whatsapp notify failed:", err);
     }
 
-    return res.status(200).json({ ok: true, orderId });
+    return res.status(200).json({ ok: true, orderId, totalPrice: body.totalPrice, paymentMethod: body.paymentMethod });
   } catch (err) {
     console.error("order handler error:", err);
     return res.status(500).json({ error: "internal server error", message: err.message });

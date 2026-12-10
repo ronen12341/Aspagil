@@ -123,6 +123,13 @@
                 <div class="payment-option-desc">ללא עלות. רחוב הירקון 39, בני ברק — יש לתאם מראש.</div>
               </div>
             </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="bank">
+              <div>
+                <div class="payment-option-title">🏦 העברה בנקאית</div>
+                <div class="payment-option-desc">לאחר שליחת ההזמנה תקבלו את פרטי החשבון. ההזמנה תיכנס לייצור לאחר קליטת ההעברה.</div>
+              </div>
+            </label>
           </fieldset>
 
           <div id="pickupNote" style="display:none;background:#F1F2F4;border-right:4px solid var(--orange);padding:12px 14px;border-radius:8px;margin-bottom:1.2rem;font-size:0.9rem;color:#111111">
@@ -401,6 +408,17 @@
   function updateHowItWorks() {
     const list = document.getElementById("howItWorksList");
     const isPickup = getFulfillmentMethod() === "pickup";
+    const isBank = canPayOnline() && getPaymentMethod() === "bank";
+    if (isBank) {
+      list.innerHTML = `
+      <li>לחצו על "שלחו הזמנה" — תקבלו את פרטי חשבון הבנק (בנק הפועלים, אספגיל בע"מ) גם במסך וגם במייל</li>
+      <li>בצעו העברה בנקאית על הסכום המלא וכתבו בהערות את מספר ההזמנה</li>
+      <li>לאחר קליטת ההעברה נשלח חשבונית מס/קבלה במייל</li>
+      <li>${isPickup ? "ניצור קשר לתיאום מועד איסוף מהמפעל — אין להגיע ללא תיאום" : "ייצור ההזמנה: 2–14 ימי עסקים (תלוי בכמות) + עד 6 ימי עסקים למשלוח, מרגע קליטת ההעברה"}</li>
+    `;
+      document.getElementById("submitBtn").textContent = "שלחו הזמנה והעברה בנקאית " + total.toLocaleString("he-IL") + ' ש"ח ←';
+      return;
+    }
     list.innerHTML = isPickup ? `
       <li>לחצו על "שלם עכשיו" ותועברו לדף תשלום מאובטח</li>
       <li>מלאו את פרטי כרטיס האשראי</li>
@@ -561,6 +579,9 @@
         }
       }
 
+      if (paymentMethod === "bank" && canPayOnline()) {
+        try{sessionStorage.setItem('aspagil-bank-info', JSON.stringify({ orderId: orderId, total: (typeof data.totalPrice === "number" ? data.totalPrice : total) }));}catch(e){}
+      }
       try{sessionStorage.setItem('aspagil-order-value', String(total));}catch(e){}
       try{sessionStorage.setItem('aspagil-order-id', String(orderId));}catch(e){}
       Cart.clear();

@@ -56,6 +56,19 @@
       נחזור אליכם בהקדם עם אישור ופרטי משלוח.
     </p>
 
+    <div id="bankBox" style="display:none;background:#ecfeff;border:2px solid #0e7490;border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:right">
+      <h3 style="margin:0 0 .6rem;color:#0e7490">🏦 לתשלום בהעברה בנקאית</h3>
+      <p style="margin:0 0 .6rem;font-size:1.05rem">סכום להעברה: <strong id="bankAmount"></strong> ש"ח</p>
+      <table style="width:100%;border-collapse:collapse;line-height:2">
+        <tr><td style="color:#555">בנק</td><td><strong>הפועלים (12)</strong></td></tr>
+        <tr><td style="color:#555">סניף</td><td><strong>532</strong></td></tr>
+        <tr><td style="color:#555">מספר חשבון</td><td><strong>556666</strong></td></tr>
+        <tr><td style="color:#555">על שם</td><td><strong>אספגיל בע"מ</strong></td></tr>
+        <tr><td style="color:#555">מספר הזמנה (לכתוב בהערות)</td><td><strong id="bankOrder"></strong></td></tr>
+      </table>
+      <p style="margin:.8rem 0 0;font-size:.9rem;color:#444">ההזמנה תיכנס לייצור לאחר קליטת ההעברה בחשבון. הפרטים נשלחו גם למייל שלכם (אם מילאתם כתובת מייל).</p>
+    </div>
+
     <div style="background:var(--gray-50);border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:right">
       <h3 style="margin-bottom:1rem">מה קורה עכשיו?</h3>
       <ol style="margin:0;padding-right:1.2rem;color:var(--gray-700);line-height:2">
@@ -78,6 +91,18 @@
   </div>
 </main>
 
+<script>
+(function(){
+  try {
+    var raw = sessionStorage.getItem('aspagil-bank-info');
+    if (!raw) return;
+    var info = JSON.parse(raw);
+    document.getElementById('bankAmount').textContent = Number(info.total).toLocaleString('he-IL');
+    document.getElementById('bankOrder').textContent = info.orderId;
+    document.getElementById('bankBox').style.display = '';
+  } catch (e) {}
+})();
+</script>
 <script>
 (function(){
   // Only a real order that just passed through checkout.html (or the
