@@ -164,6 +164,12 @@
       return;
     }
 
+    // Cart icon is intentionally NOT shown (Ronen, Dec 10 2026): customers
+    // order through /order, so a header basket only leads to an empty page.
+    // The Cart itself still works behind the scenes. Remove any stray icon.
+    document.querySelectorAll(".cart-icon-link").forEach(el => el.remove());
+    return;
+
     const cta = document.querySelector(".header-cta");
     if (!cta || cta.querySelector(".cart-icon-link")) return;
 
