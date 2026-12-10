@@ -160,12 +160,18 @@
           <!-- Payment method — shown only when total > 0 and no unpriced items -->
           <fieldset class="payment-fieldset" id="paymentFieldset" style="display:none">
             <legend>בחרו אופן תשלום</legend>
+            <div class="card-warn" role="alert">
+              <div class="card-warn-ic" aria-hidden="true">!</div>
+              <div>
+                <div class="card-warn-title">שימו לב – כרטיסים שלא מתקבלים</div>
+                <div class="card-warn-text">לא ניתן לשלם בכרטיס <b>אמריקן אקספרס (American Express)</b> ובכרטיס <b>דיינרס (Diners)</b> – <b>גם לא דרך Google Pay או Apple Pay.</b><br>ניתן לשלם בכרטיסי ויזה, מאסטרקארד וישראכרט.</div>
+              </div>
+            </div>
             <label class="payment-option">
               <input type="radio" name="paymentMethod" value="online" checked>
               <div>
                 <div class="payment-option-title">💳 תשלום מאובטח באשראי עכשיו</div>
                 <div class="payment-option-desc">חיוב מיידי באתר מאובטח של Sumit. תקבלו חשבונית במייל.</div>
-                <div class="pay-note"><span class="pay-note-ic">i</span><span>שימו לב: <b>לא ניתן לשלם בכרטיס דיינרס (Diners).</b> ניתן לשלם בכל כרטיס אשראי אחר.</span></div>
               </div>
             </label>
           </fieldset>

@@ -656,3 +656,9 @@ div.feature,
 /* Mobile bottom bar */
 .mbar a{border:2px solid var(--ink)}
 .mbar a:last-child{border-color:#128C4A}
+
+.card-warn{display:flex;align-items:flex-start;gap:.8rem;margin:0 0 1rem;padding:.95rem 1.1rem;border-radius:12px;background:#fff6e0;border:2px solid #e8a317;border-inline-start-width:6px;color:#4a3300;line-height:1.55}
+.card-warn-ic{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#e8a317;color:#fff;font:700 1.15rem/28px Arial,sans-serif;text-align:center}
+.card-warn-title{font-weight:800;font-size:1.02rem;color:#7a4b00;margin-bottom:.2rem}
+.card-warn-text{font-size:.93rem}
+.card-warn-text b{color:#111}
