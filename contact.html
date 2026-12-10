@@ -200,8 +200,15 @@
 
           <!-- Payment method — shown only when a fixed-price quantity is selected -->
           <fieldset id="payment-fieldset" style="display:none;border:0;padding:0;margin:0 0 10px;">
-            <input type="radio" name="paymentMethod" value="online" id="pay-online" checked style="display:none">
-            <div style="font-size:0.85rem;color:var(--gray-700);">🔒 תשלום מאובטח באשראי (Sumit) · חשבונית במייל · לא ניתן לשלם באמריקן אקספרס ובדיינרס (גם לא דרך Google Pay / Apple Pay)</div>
+            <div style="font-weight:700;margin-bottom:6px;">בחרו אופן תשלום</div>
+            <label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:2px solid #E5E5E8;border-radius:10px;margin-bottom:8px;cursor:pointer;">
+              <input type="radio" name="paymentMethod" value="online" id="pay-online" checked style="margin-top:4px;">
+              <span><strong>💳 תשלום מאובטח באשראי עכשיו</strong><br><span style="font-size:0.82rem;color:var(--gray-700);">חיוב מיידי (Sumit) · חשבונית במייל · לא ניתן לשלם באמריקן אקספרס ובדיינרס (גם לא דרך Google Pay / Apple Pay)</span></span>
+            </label>
+            <label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:2px solid #E5E5E8;border-radius:10px;cursor:pointer;">
+              <input type="radio" name="paymentMethod" value="bank" id="pay-bank" style="margin-top:4px;">
+              <span><strong>🏦 העברה בנקאית</strong><br><span style="font-size:0.82rem;color:var(--gray-700);">לאחר שליחת ההזמנה תקבלו את פרטי החשבון. ההזמנה תיכנס לייצור לאחר קליטת ההעברה.</span></span>
+            </label>
           </fieldset>
 
           <div id="c-total" style="display:none;background:#F7F7F8;border:1px solid #E5E5E8;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:0.95rem;color:#111"></div>
@@ -587,6 +594,20 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
   // Show payment/fulfillment options once a qty is chosen; label the submit
   // button honestly — priced quantities go straight to payment, unpriced
   // ones (50,000+) just send a quote request.
+  function getPayChoice() {
+    var r = document.querySelector('input[name="paymentMethod"]:checked');
+    return r ? r.value : 'online';
+  }
+  function refreshSubmitLabel() {
+    if (!btn || !qtySel || !qtySel.value) return;
+    var price = PRICE_MAP[qtySel.value] || null;
+    if (!price) return;
+    btn.innerHTML = getPayChoice() === 'bank' ? '🏦 שלחו הזמנה והעברה בנקאית ←' : '💳 שלם עכשיו ←';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="paymentMethod"]'), function(r){
+    r.addEventListener('change', refreshSubmitLabel);
+    r.addEventListener('click', refreshSubmitLabel);
+  });
   if (qtySel) {
     qtySel.addEventListener('change', function() {
       var price = PRICE_MAP[this.value] || null;
@@ -598,7 +619,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
       if (fulfillmentFieldset) fulfillmentFieldset.style.display = this.value ? '' : 'none';
       if (btn) {
         btn.innerHTML = this.value
-          ? (price ? '💳 שלם עכשיו ←' : '📩 שליחת בקשה להצעת מחיר ←')
+          ? (price ? (getPayChoice() === 'bank' ? '🏦 שלחו הזמנה והעברה בנקאית ←' : '💳 שלם עכשיו ←') : '📩 שליחת בקשה להצעת מחיר ←')
           : 'שליחת ההזמנה <span class="arrow">←</span>';
       }
       refreshTaxIdRequirement();
@@ -790,6 +811,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
         : shipping;
       var total = isPickup ? itemsTotal : itemsTotal + (shipping.needsArrangement ? 0 : shipping.cost);
       var canPayOnline = total > 0 && !hasUnpriced;
+      var isBank = canPayOnline && getPayChoice() === 'bank';
 
       var customer = {
         name: name, phone: phone, email: email, taxId: taxId,
@@ -803,7 +825,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customer: customer, items: orderItems, totalPrice: total,
-          hasUnpricedItems: hasUnpriced, paymentMethod: canPayOnline ? 'online' : 'quote',
+          hasUnpricedItems: hasUnpriced, paymentMethod: isBank ? 'bank' : (canPayOnline ? 'online' : 'quote'),
           fulfillmentMethod: fulfillmentMethod, shipping: shippingForOrder,
           gclid: typeof window.getGclid === 'function' ? window.getGclid() : undefined,
           attribution: typeof window.getAttribution === 'function' ? window.getAttribution() : undefined,
@@ -814,7 +836,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
       var orderData = await orderRes.json();
       var orderId = orderData.orderId || ('ORD-' + Date.now());
 
-      if (canPayOnline) {
+      if (canPayOnline && !isBank) {
         btn.innerHTML = '⏳ מעביר לתשלום מאובטח...';
         try {
           var payRes = await fetch('/api/create-payment', {
@@ -869,6 +891,9 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
         }
       }
 
+      if (isBank) {
+        try { sessionStorage.setItem('aspagil-bank-info', JSON.stringify({ orderId: orderId, total: (typeof orderData.totalPrice === 'number' ? orderData.totalPrice : total) })); } catch(e){}
+      }
       // Unpriced (custom-quote) quantity — order sent, no online payment.
       try { sessionStorage.setItem('aspagil-order-value', String(total)); } catch(e){}
       try { sessionStorage.setItem('aspagil-order-id', String(orderId)); } catch(e){}
