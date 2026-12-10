@@ -295,7 +295,7 @@ export default async function handler(req, res) {
 <p>קיבלנו את ההזמנה שלכם בהצלחה (מספר הזמנה: <strong>${orderId}</strong>).</p>
 ${isBank ? `<div style="border:2px solid #0e7490;border-radius:10px;padding:14px 16px;margin:14px 0;background:#ecfeff;">
 <p style="margin:0 0 6px;font-weight:bold;">לתשלום בהעברה בנקאית — סכום להעברה: ${body.totalPrice.toLocaleString("he-IL")} ש"ח</p>
-<p style="margin:0;line-height:1.8;">בנק הפועלים (12) · סניף 532 · חשבון 556666<br>על שם: <strong>אספגיל בע"מ</strong><br>בהערות ההעברה יש לציין את מספר ההזמנה <strong>${orderId}</strong>.<br>ההזמנה תיכנס לייצור לאחר קליטת ההעברה בחשבון.</p>
+<p style="margin:0;line-height:1.8;">בנק הפועלים (12) · סניף 532 · חשבון 556666<br>על שם: <strong>אספגיל בע"מ</strong><br>בהערות ההעברה יש לציין את מספר ההזמנה <strong>${orderId}</strong>.<br><strong>לא נתחיל בייצור לפני קבלת התשלום.</strong></p>
 </div>` : `<p>נחזור אליכם תוך יום עסקים עם אישור סופי ופרטי משלוח.</p>`}
 <p>לשאלות: <a href="tel:039600550" style="color:#C8922A;">03-9600550</a></p>
 <p style="margin-top:24px;">בברכה,<br><strong>צוות אספגיל</strong></p>
