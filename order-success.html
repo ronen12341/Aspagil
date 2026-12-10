@@ -67,7 +67,7 @@
       <div style="padding:10px 0 2px"><div style="color:#555;font-size:.9rem">מספר הזמנה — לכתוב בהערות ההעברה</div><div id="bankOrder" style="font-weight:800;font-size:1.15rem;direction:ltr;text-align:right"></div></div>
     </div>
 
-    <div style="background:var(--gray-50);border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:right">
+    <div id="stepsBox" style="background:var(--gray-50);border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:right">
       <h3 style="margin-bottom:1rem">מה קורה עכשיו?</h3>
       <ol id="stepsList" style="margin:0;padding-right:1.2rem;color:var(--gray-700);line-height:2">
         <li>קיבלנו את ההזמנה שלכם ואנחנו מכינים אותה</li>
@@ -98,9 +98,9 @@
     document.getElementById('bankAmount').textContent = Number(info.total).toLocaleString('he-IL');
     document.getElementById('bankOrder').textContent = info.orderId;
     document.getElementById('bankBox').style.display = '';
-    document.getElementById('okTitle').textContent = 'ההזמנה התקבלה – נותר להעביר את התשלום';
-    document.getElementById('okText').innerHTML = 'הפרטים נשלחו גם למייל שלכם (אם מילאתם כתובת).';
-    document.getElementById('stepsList').innerHTML = '<li>מעבירים את הסכום לחשבון, עם מספר ההזמנה בהערות</li><li>אנחנו מאשרים כשההעברה נקלטת</li><li>ייצור 2–14 ימי עסקים (תלוי בכמות) + משלוח עד 6 ימי עסקים</li>';
+    document.getElementById('okTitle').textContent = 'ההזמנה התקבלה';
+    document.getElementById('okText').innerHTML = '<strong>לא נתחיל בייצור לפני קבלת התשלום.</strong>';
+    document.getElementById('stepsBox').style.display = 'none';
   } catch (e) {}
 })();
 </script>
