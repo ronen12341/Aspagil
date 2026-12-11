@@ -11,6 +11,7 @@
  */
 
 import { getCatalogPrice, computeShipping } from "./_pricing.js";
+import { notifyToken } from "./_payment-details.js";
 
 // SUMIT_API_KEY must come ONLY from the environment (this repo is public on
 // GitHub) — set it in Vercel project settings. No hardcoded fallback here.
@@ -96,6 +97,21 @@ export default async function handler(req, res) {
       });
     }
 
+    // "Payment received" notification (api/payment-notify.js): Sumit calls
+    // the IPN URL server-to-server once the charge completes, and the
+    // success page calls the same endpoint as a fallback. The token ties the
+    // call to this order id; the site origin is fixed (never taken from the
+    // client-supplied successUrl).
+    const payToken = notifyToken(orderId, SUMIT_API_KEY);
+    const notifyQuery = `oid=${encodeURIComponent(orderId)}&t=${payToken}`;
+    let redirectUrl = successUrl;
+    try {
+      const u = new URL(successUrl);
+      u.searchParams.set("oid", orderId);
+      u.searchParams.set("pt", payToken);
+      redirectUrl = u.toString();
+    } catch { /* keep successUrl as sent */ }
+
     const sumitBody = {
       Credentials: {
         CompanyID: SUMIT_COMPANY_ID,
@@ -112,7 +128,8 @@ export default async function handler(req, res) {
       },
       Items: lineItems,
       VATIncluded: true,
-      RedirectURL: successUrl,
+      RedirectURL: redirectUrl,
+      IPNURL: `https://www.aspagil.com/api/payment-notify?${notifyQuery}`,
       CancelRedirectURL: failureUrl,
       ExternalIdentifier: orderId,
       // Finalized (not draft) so the transaction is included in Sumit's

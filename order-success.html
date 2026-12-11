@@ -140,5 +140,17 @@
   </div>
 </footer>
 
+<script>
+// Fallback trigger for the business "payment received" email (the main
+// trigger is Sumit's server-to-server IPN). Safe to fire more than once:
+// the server sends one email per charge, and nothing if no charge exists.
+(function(){
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var oid = q.get('oid'), pt = q.get('pt');
+    if (oid && pt) fetch('/api/payment-notify?oid=' + encodeURIComponent(oid) + '&t=' + encodeURIComponent(pt), { keepalive: true }).catch(function(){});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
