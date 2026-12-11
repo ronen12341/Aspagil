@@ -283,7 +283,16 @@ export function buildPaymentEmail(d, siteLabel) {
     ["סטטוס", d.status],
   ];
 
-  const body = rows.map(([label, value]) => {
+  // Drop a section header when none of its rows has a value.
+  const shown = rows.filter(([, value], i) => {
+    if (value !== null) return true;
+    for (let j = i + 1; j < rows.length && rows[j][1] !== null; j++) {
+      if (rows[j][1] !== "" && rows[j][1] !== undefined) return true;
+    }
+    return false;
+  });
+
+  const body = shown.map(([label, value]) => {
     if (value === null) {
       return `<tr><td colspan="2" style="padding:12px 8px 4px;font-weight:bold;color:#0e7490;border-bottom:2px solid #e5e7eb;">${esc(label.replace(/—/g, "").trim())}</td></tr>`;
     }
