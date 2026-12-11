@@ -17,6 +17,7 @@
 
 import {
   tokenMatches, findChargesByOrderId, loadChargeDetails, buildPaymentEmail, sendPaymentEmail,
+  getChargeById, findRecentCharges, hookToken, chargeIdFromHook,
 } from "./_payment-details.js";
 
 const BUSINESS_EMAIL = "salesaspagil@gmail.com";
@@ -35,6 +36,47 @@ export default async function handler(req, res) {
   const token = String(q.t || "").trim();
 
   if (!apiKey || !resendKey) return res.status(500).json({ ok: false, error: "not_configured" });
+
+  // 3. Sumit trigger webhook ("new card in the סליקות אשראי folder"): covers
+  // every charge, including direct payment-page links and manual charges
+  // that never pass through the site. Authorised by ?hook=<secret>.
+  if (q.hook) {
+    const expected = hookToken(apiKey);
+    const given = String(q.hook);
+    if (given.length !== expected.length || given !== expected) {
+      return res.status(403).json({ ok: false, error: "forbidden" });
+    }
+    try {
+      let body = req.body;
+      if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
+      console.log("sumit trigger payload keys:", body && typeof body === "object" ? Object.keys(body).join(",") : typeof body);
+      const id = q.pid && /^\d{6,12}$/.test(String(q.pid)) ? Number(q.pid) : chargeIdFromHook(body);
+      let charges = [];
+      if (id) {
+        const one = await getChargeById(id, creds).catch(() => null);
+        if (one) charges = [one];
+      }
+      // No usable id (or it wasn't a valid charge, e.g. a failed attempt):
+      // sweep the last hours instead — already-emailed charges are skipped
+      // by the idempotency key.
+      if (!charges.length && !q.pid) charges = await findRecentCharges(creds);
+      let sent = 0;
+      for (const payment of charges) {
+        const details = await loadChargeDetails(payment, creds);
+        const { subject, html } = buildPaymentEmail(details, "SUMIT");
+        const result = await sendPaymentEmail({
+          resendKey, from: RESEND_FROM, to: [BUSINESS_EMAIL], subject, html, chargeId: payment.ID,
+        });
+        if (result.ok) sent++;
+        else console.error("payment-notify (hook) email failed:", result.error);
+      }
+      return res.status(200).json({ ok: true, sent });
+    } catch (err) {
+      console.error("payment-notify hook error:", err);
+      return res.status(200).json({ ok: false, error: "lookup_failed" });
+    }
+  }
+
   if (!/^ORD-\d{8}-\d{3,6}$/.test(orderId) || !tokenMatches(orderId, token, apiKey)) {
     return res.status(403).json({ ok: false, error: "forbidden" });
   }
