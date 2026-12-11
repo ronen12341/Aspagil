@@ -292,12 +292,14 @@ export function buildPaymentEmail(d, siteLabel) {
     return false;
   });
 
+  // One column, label above value: a two-column table gets cut off on a
+  // phone (Gmail enlarges the text and the value column slides off-screen).
   const body = shown.map(([label, value]) => {
     if (value === null) {
-      return `<tr><td colspan="2" style="padding:12px 8px 4px;font-weight:bold;color:#0e7490;border-bottom:2px solid #e5e7eb;">${esc(label.replace(/—/g, "").trim())}</td></tr>`;
+      return `<div style="margin:16px 0 6px;padding-bottom:4px;font-weight:bold;color:#0e7490;border-bottom:2px solid #e5e7eb;">${esc(label.replace(/—/g, "").trim())}</div>`;
     }
     if (value === "" || value === undefined) return "";
-    return `<tr><td style="padding:6px 8px;color:#555;white-space:nowrap;border-bottom:1px solid #f0f0f0;">${esc(label)}</td><td style="padding:6px 8px;font-weight:bold;border-bottom:1px solid #f0f0f0;">${esc(value)}</td></tr>`;
+    return `<div style="padding:6px 0;border-bottom:1px solid #f0f0f0;"><div style="font-size:12px;color:#666;">${esc(label)}</div><div style="font-size:15px;font-weight:bold;word-break:break-word;overflow-wrap:anywhere;">${esc(value)}</div></div>`;
   }).join("");
 
   const warn = warnings(d);
@@ -305,12 +307,12 @@ export function buildPaymentEmail(d, siteLabel) {
     ? `<div style="border:2px solid #dc2626;background:#fef2f2;border-radius:8px;padding:10px 14px;margin:0 0 14px;color:#991b1b;"><strong>⚠️ לתשומת לב:</strong> ${warn.map(esc).join(" · ")}</div>`
     : "";
 
-  const html = `<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;direction:rtl;padding:16px;background:#f5f5f5;">
-<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:8px;padding:20px;">
-<h2 style="margin:0 0 4px;color:#16a34a;">💳 התקבל תשלום — ${esc(siteLabel)}</h2>
+  const html = `<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;direction:rtl;text-align:right;margin:0;padding:8px;background:#f5f5f5;">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:8px;padding:14px;">
+<h2 style="margin:0 0 4px;color:#16a34a;font-size:18px;">💳 התקבל תשלום — ${esc(siteLabel)}</h2>
 <p style="margin:0 0 14px;color:#555;">${esc(d.customerName)} · ${esc(Number(d.amount).toLocaleString("he-IL"))} ₪ · ${esc(d.method)}</p>
 ${warnHtml}
-<table style="width:100%;border-collapse:collapse;font-size:14px;">${body}</table>
+<div>${body}</div>
 <p style="margin:16px 0 0;font-size:12px;color:#888;">הנתונים נשלפו מ-Sumit (לקריאה בלבד). CVV ומספר כרטיס מלא אינם נשמרים ואינם זמינים.</p>
 </div></body></html>`;
 
