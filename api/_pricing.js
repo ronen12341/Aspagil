@@ -13,13 +13,15 @@
  */
 const CATALOG_PRICES = {
   // paper-cups-9oz.html
-  "9oz-500": 500,
+  // TEMPORARY (Dec 11 2026, owner's request): 500 cups at 1 ש"ח for a live
+  // payment test. Restore both 500-cup entries to 500 afterwards.
+  "9oz-500": 1,
   "9oz-1000": 800,
   "9oz-2000": 1500,
   "9oz-5000": 2750,
   "9oz-10000": 4500,
   // contact.html quote-calculator cart item (id = "cups-" + qty)
-  "cups-500": 500,
+  "cups-500": 1,
   "cups-1000": 800,
   "cups-2000": 1500,
   "cups-3000": 2100,
