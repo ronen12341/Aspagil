@@ -111,7 +111,7 @@
             <label for="c-qty" style="font-weight:700;">כמות (מחיר סופי כולל מע"מ)</label>
             <select id="c-qty" name="quantity" required style="border-color:var(--orange);">
               <option value="">בחרו כמות</option>
-              <option value="500">500 יח׳ — 1 ש"ח</option>
+              <option value="500">500 יח׳ — 500 ש"ח</option>
               <option value="1000">1,000 יח׳ — 800 ש"ח</option>
               <option value="2000">2,000 יח׳ — 1,500 ש"ח</option>
               <option value="3000">3,000 יח׳ — 2,100 ש"ח</option>
@@ -496,7 +496,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
 // ─── הוסף לעגלת הקניות ───
 (function() {
   var PRICE_MAP = {
-    '500':1,'1000':800,'2000':1500,'3000':2100,
+    '500':500,'1000':800,'2000':1500,'3000':2100,
     '5000':2750,'10000':4500
   };
   var QTY_LABELS = {
