@@ -65,7 +65,10 @@ export default async function handler(req, res) {
         const details = await loadChargeDetails(payment, creds);
         const { subject, html } = buildPaymentEmail(details, "SUMIT");
         const result = await sendPaymentEmail({
-          resendKey, from: RESEND_FROM, to: [BUSINESS_EMAIL], subject, html, chargeId: payment.ID,
+          resendKey, from: RESEND_FROM, to: [BUSINESS_EMAIL], subject, html,
+          // &test=1 (with an explicit pid) re-sends a charge that was already
+          // emailed, for checking the email layout.
+          chargeId: q.test && q.pid ? `${payment.ID}-test-${Date.now()}` : payment.ID,
         });
         if (result.ok) sent++;
         else console.error("payment-notify (hook) email failed:", result.error);
