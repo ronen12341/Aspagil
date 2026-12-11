@@ -87,10 +87,10 @@ export default async function handler(req, res) {
   try {
     // Sumit may call the IPN a moment before the charge is listed.
     let charges = [];
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
       charges = await findChargesByOrderId(orderId, creds);
       if (charges.length) break;
-      if (attempt < 2) await sleep(2500);
+      if (attempt < 1) await sleep(4000);
     }
     if (!charges.length) return res.status(200).json({ ok: true, sent: 0, reason: "no_valid_charge" });
 
