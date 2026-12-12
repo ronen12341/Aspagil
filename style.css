@@ -662,3 +662,55 @@ div.feature,
 .card-warn-title{font-weight:800;font-size:1.02rem;color:#7a4b00;margin-bottom:.2rem}
 .card-warn-text{font-size:.93rem}
 .card-warn-text b{color:#111}
+
+/* ===== v14: warm theme — matches the /lp-paper-cups landing page (cream / sand / brown / copper) ===== */
+:root{
+  --orange:#3A2A1F; --orange-dark:#2A1D14; --orange-deep:#1d1510; --orange-light:#B5733F; --orange-soft:#F2EBE1;
+  --silver:#E7DED2; --silver-dark:#7a6a5d;
+  --ink:#1d1510; --gray-900:#3A2A1F; --gray-700:#5f4f43; --gray-500:#7a6a5d;
+  --gray-300:#E7DED2; --gray-200:#EDE4D8; --gray-100:#F2EBE1; --gray-50:#FAF6F0;
+  --bg-gray:#F2EBE1; --bg-gray-2:#FAF6F0; --frame:#CDBBA7;
+  --accent:#B5733F; --coffee:#8A5A3B; --brown:#3A2A1F; --line:#E7DED2;
+  --shadow-sm:0 1px 2px rgba(58,42,31,.05),0 1px 3px rgba(58,42,31,.07);
+  --shadow-md:0 4px 12px rgba(58,42,31,.07),0 12px 32px rgba(58,42,31,.09);
+  --shadow-lg:0 24px 64px rgba(58,42,31,.14);
+}
+body{background:#FAF6F0;color:var(--ink)}
+h1,h2,h3,h4{color:var(--brown);font-weight:800;letter-spacing:-.4px}
+h1{font-weight:800;letter-spacing:-1px}
+.site-header{background:rgba(250,246,240,.92);border-bottom:1px solid var(--line);box-shadow:none}
+.hero{background:#FAF6F0!important}
+.hero::before{display:none}
+.subhero{background:#FAF6F0!important;border-bottom:1px solid var(--line)}
+.section--gray,.section--orange{background:#F2EBE1!important}
+.cta-section{background:#F2EBE1!important}
+.cart-summary-box,.order-summary-card{background:#FAF6F0!important}
+/* Buttons — landing-page style: brown fill, 12px corners, no pill */
+.btn,a.btn,button.btn{border-radius:12px;font-weight:700;border:1.5px solid var(--brown)!important}
+.btn-primary{background:var(--brown);color:#fff;box-shadow:none}
+.btn-primary:hover{background:var(--orange-dark);box-shadow:none;transform:none}
+.btn-outline{color:var(--brown);border-color:var(--line)!important}
+.btn-outline:hover{background:transparent;color:var(--brown);border-color:var(--brown)!important}
+.btn-wa,.btn-whatsapp{border-color:#128C4A!important}
+/* Clickable cards */
+.tier,.product-card,.sc-cta{border:1.5px solid var(--line)!important;border-radius:14px;background:#fff!important}
+.tier.hot{border:2px solid var(--brown)!important}
+.tier:hover,.product-card:hover{border-color:var(--brown)!important}
+.tier .tag,.tag{background:var(--accent)!important;color:#fff}
+/* Small text accents */
+.eyebrow{color:var(--accent);letter-spacing:.08em}
+.crumbs a{color:var(--coffee)}
+.phone-link{color:var(--brown)}
+.main-nav a::after{background:var(--accent)}
+/* Mobile bar */
+.mbar{box-shadow:0 -4px 18px rgba(58,42,31,.08)}
+.mbar a{border-radius:0}
+.mbar a:first-child{background:var(--brown);border-color:var(--brown)}
+/* Payment note */
+.pay-note{background:#FAF6F0;border-color:var(--line);color:#5f4f43}
+.pay-note b{color:var(--brown)}
+.pay-note-ic{background:var(--brown)}
+/* Footers on dark brown — keep links readable */
+footer a[href^="tel"]{color:#E3B98F!important}
+.footer-bottom{border-top-color:rgba(255,255,255,.12)}
+.site-footer h4{color:#E3B98F}
