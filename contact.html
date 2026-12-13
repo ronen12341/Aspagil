@@ -71,6 +71,17 @@
 <script src="/assets/js/attribution.js"></script>
 <script>if(/^\/order/.test(location.pathname))document.documentElement.classList.add("is-order");</script>
 <style>.is-order .order-hide,.is-order .float-wa{display:none!important}</style>
+<!-- Meta Pixel - אספגיל כוסות -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1700336205074288');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1700336205074288&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -863,6 +874,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
             // Sumit to order-success.html were never counted. transaction_id
             // lets Google dedupe if order-success.html fires again.
             var go = function(){ window.location.href = payData.paymentUrl; };
+            if (typeof fbq === 'function') { try { fbq('track','Purchase',{value:parseFloat(total)||0,currency:'ILS'},{eventID:'ord-'+String(orderId)}); } catch(e){} }
             if (typeof gtag === 'function') {
               var done = false, finish = function(){ if (!done) { done = true; go(); } };
               gtag('event', 'begin_checkout', { send_to: 'G-WFKS2NHZ0K', value: parseFloat(total) || undefined, currency: 'ILS', transport_type: 'beacon' });
@@ -920,6 +932,9 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
   // Prevent native form submit
   if (form) form.addEventListener('submit', function(e){ e.preventDefault(); btn && btn.click(); });
 })();
+</script>
+<script>
+(function(){var sent=false;document.addEventListener('focusin',function(e){if(sent||!e.target.closest||!e.target.closest('form'))return;sent=true;if(typeof fbq==='function'){try{fbq('track','InitiateCheckout');}catch(x){}}},true);})();
 </script>
 </body>
 </html>
