@@ -59,6 +59,8 @@
   ];
 
   function parseUnits(item) {
+    // Lids (id "lids-N") don't count toward the shipping tier.
+    if (/^lids-/.test(item.id || "")) return 0;
     // Units are embedded in the item's note (e.g. "1,000 יח׳") or id (e.g. "9oz-1000").
     const fromNote = (item.note || "").replace(/[^\d]/g, "");
     if (fromNote) return parseInt(fromNote, 10);

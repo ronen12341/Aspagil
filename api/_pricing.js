@@ -25,6 +25,12 @@ const CATALOG_PRICES = {
   "cups-3000": 2100,
   "cups-5000": 2750,
   "cups-10000": 4500,
+  // Lids (מכסים) — 0.15 ₪ per lid incl. VAT. id = "lids-" + qty
+  "lids-500": 75,
+  "lids-1000": 150,
+  "lids-2000": 300,
+  "lids-3000": 450,
+  "lids-5000": 750,
 };
 
 export function getCatalogPrice(id) {
@@ -49,7 +55,13 @@ const SHIPPING_TIERS = [
   { maxUnits: 5000, cost: 250 },
 ];
 
+function isLid(item) {
+  return /^lids-/.test(String(item?.id || ""));
+}
+
 function parseUnits(item) {
+  // Lids are small and don't count toward the shipping tier.
+  if (isLid(item)) return 0;
   const fromNote = String(item?.note || "").replace(/[^\d]/g, "");
   if (fromNote) return parseInt(fromNote, 10);
   const fromId = String(item?.id || "").match(/(\d+)\s*$/);
