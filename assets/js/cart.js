@@ -107,13 +107,20 @@
 
     totalUnits: () => items.reduce((s, i) => s + parseUnits(i) * i.qty, 0),
 
+    // Lids shipping: 60 ₪ per 1,000 lids (500 lids ship free with the order).
+    lidsShipping: () => items.reduce((s, i) => {
+      const m = /^lids-(\d+)$/.exec(i.id || "");
+      return m ? s + Math.floor(parseInt(m[1], 10) / 1000) * 60 * i.qty : s;
+    }, 0),
+
     // Returns { units, cost, label, needsArrangement }
     shippingInfo() {
       const units = Cart.totalUnits();
       if (units <= 0) return { units, cost: 0, label: "", needsArrangement: false };
       const tier = SHIPPING_TIERS.find(t => units <= t.maxUnits);
       if (tier) {
-        return { units, cost: tier.cost, label: tier.cost.toLocaleString("he-IL") + ' ש"ח', needsArrangement: false };
+        const cost = tier.cost + Cart.lidsShipping();
+        return { units, cost, label: cost.toLocaleString("he-IL") + ' ש"ח', needsArrangement: false };
       }
       return { units, cost: 0, label: "לפי תיאום מול נציג", needsArrangement: true };
     },

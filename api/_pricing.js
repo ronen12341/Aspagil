@@ -73,6 +73,15 @@ function parseUnits(item) {
  * shipping-free — that's an intentional fulfillment choice, not something
  * to re-derive from the item count.
  */
+// Lids shipping: 60 ₪ per 1,000 lids (500 lids ship free with the order).
+export function lidsShippingCost(items) {
+  return (items || []).reduce((s, i) => {
+    const m = String(i?.id || "").match(/^lids-(\d+)$/);
+    if (!m) return s;
+    return s + Math.floor(parseInt(m[1], 10) / 1000) * 60 * (Number(i.qty) || 0);
+  }, 0);
+}
+
 export function computeShipping(items, fulfillmentMethod) {
   if (fulfillmentMethod === "pickup") {
     return { units: 0, cost: 0, needsArrangement: false };
@@ -80,6 +89,6 @@ export function computeShipping(items, fulfillmentMethod) {
   const units = (items || []).reduce((s, i) => s + parseUnits(i) * (Number(i.qty) || 0), 0);
   if (units <= 0) return { units, cost: 0, needsArrangement: false };
   const tier = SHIPPING_TIERS.find((t) => units <= t.maxUnits);
-  if (tier) return { units, cost: tier.cost, needsArrangement: false };
+  if (tier) return { units, cost: tier.cost + lidsShippingCost(items), needsArrangement: false };
   return { units, cost: 0, needsArrangement: true };
 }
