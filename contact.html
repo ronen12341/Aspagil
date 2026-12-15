@@ -242,6 +242,12 @@ fbq('init','1700336205074288');fbq('track','PageView');
             כמות זו דורשת תיאום מחיר — נחזור אליכם עם הצעה מפורטת.
           </div>
 
+          <div class="terms-consent" style="margin:14px 0;text-align:right">
+            <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:0.95rem;line-height:1.5">
+              <input type="checkbox" id="termsAgree" name="termsAgree" required style="margin-top:4px;width:18px;height:18px;flex:none">
+              <span>קראתי ואני מאשר/ת את <a href="/terms" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">התקנון</a> (כולל מדיניות משלוח, ביטול עסקה ופרטיות) *</span>
+            </label>
+          </div>
           <button class="btn btn-primary form-submit" id="submit-btn" type="button" style="width:100%;justify-content:center;font-size:1.05rem;">שליחת ההזמנה <span class="arrow">←</span></button>
           <div id="quote-status" style="display:none;margin-top:0.8rem;padding:0.8rem 1rem;border-radius:8px;font-size:0.9rem;background:#E6F4EA;color:#1F6638;border:1px solid #B8E0C2;">✓ ההזמנה נשלחה בהצלחה! נחזור אליכם בהקדם.</div>
         </form>
@@ -327,6 +333,7 @@ fbq('init','1700336205074288');fbq('track','PageView');
         <li><a href="/about">אודות</a></li>
         <li><a href="/faq">שאלות נפוצות</a></li>
         <li><a href="/contact">צור קשר</a></li>
+        <li><a href="/terms">תקנון ומדיניות פרטיות</a></li>
         <li><a href="/about#accessibility">הצהרת נגישות</a></li>
       
         <li><a href="/blog">בלוג</a></li>
@@ -745,6 +752,8 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
     // this handler entirely), but bailing out here too avoids wasting a
     // Cloudinary upload and the rest of this flow on a bot hit.
     if (document.getElementById('botcheck').checked) return;
+
+    if (!document.getElementById('termsAgree').checked) { showErr('יש לאשר את התקנון כדי לשלוח את ההזמנה.'); return; }
 
     var name  = (document.getElementById('c-name')   || {value:''}).value.trim();
     var phone = (document.getElementById('c-phone')  || {value:''}).value.trim();

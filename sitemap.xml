@@ -87,6 +87,12 @@
     <changefreq>yearly</changefreq>
   </url>
   <url>
+    <loc>https://www.aspagil.com/terms</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
     <loc>https://www.aspagil.com/contact</loc>
     <lastmod>2026-10-07</lastmod>
     <priority>0.85</priority>
