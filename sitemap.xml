@@ -176,4 +176,10 @@
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://www.aspagil.com/blog/branded-cups-restaurants</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
