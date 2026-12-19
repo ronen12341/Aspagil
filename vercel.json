@@ -685,5 +685,12 @@
       "source": "/order",
       "destination": "/contact"
     }
-  ]
+  ],
+  "functions": {
+    "api/mockup.py": {
+      "includeFiles": "api/_mockup_maps.npz",
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  }
 }
