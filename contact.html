@@ -849,8 +849,10 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
       };
       try { localStorage.setItem('aspagil-checkout-prefill', JSON.stringify(prefill)); } catch(ex){}
 
-      // Drop any lids left in the cart from an earlier attempt, then add the chosen ones.
-      Cart.getItems().forEach(function(i){ if (/^lids-/.test(i.id)) Cart.removeItem(i.id); });
+      // One order = one product. Empty the cart first so an earlier attempt
+      // (a second click, or coming back from the payment page) is never
+      // added on top and charged again.
+      Cart.clear();
       Cart.addItem(cartItem);
       var lidsQty = getLidsQty();
       if (lidsQty) {

@@ -76,7 +76,8 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) items = parsed;
+        // Every product is sold as one package — quantity is always 1.
+        if (Array.isArray(parsed)) items = parsed.map(i => ({ ...i, qty: 1 }));
       }
     } catch (e) { /* ignore */ }
   }
@@ -125,12 +126,15 @@
       return { units, cost: 0, label: "לפי תיאום מול נציג", needsArrangement: true };
     },
 
-    addItem(item, qty = 1) {
+    // Quantity is always 1: adding the same product again (e.g. the customer
+    // pressed "order" twice, or came back from the payment page) must never
+    // multiply the price.
+    addItem(item) {
       const existing = items.find(p => p.id === item.id);
       if (existing) {
-        existing.qty += qty;
+        Object.assign(existing, item, { qty: 1 });
       } else {
-        items.push({ ...item, qty });
+        items.push({ ...item, qty: 1 });
       }
       save();
       emit();
@@ -145,7 +149,7 @@
     updateQty(id, qty) {
       if (qty <= 0) { Cart.removeItem(id); return; }
       const item = items.find(i => i.id === id);
-      if (item) { item.qty = qty; save(); emit(); }
+      if (item) { item.qty = 1; save(); emit(); }
     },
 
     clear() {

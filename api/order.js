@@ -240,8 +240,8 @@ export default async function handler(req, res) {
     body.items = items.map((item) => {
       const catalogPrice = getCatalogPrice(item.id);
       return catalogPrice !== undefined
-        ? { ...item, priceNumeric: catalogPrice }
-        : { ...item, priceNumeric: undefined };
+        ? { ...item, qty: 1, priceNumeric: catalogPrice }
+        : { ...item, qty: 1, priceNumeric: undefined };
     });
     const itemsTotal = body.items.reduce(
       (sum, i) => sum + (i.priceNumeric ? i.priceNumeric * i.qty : 0),

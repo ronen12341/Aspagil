@@ -31,7 +31,9 @@ export default async function handler(req, res) {
 
   try {
     const body = req.body || {};
-    const { amount, orderId, customer, successUrl, failureUrl, items } = body;
+    const { amount, orderId, customer, successUrl, failureUrl, items: rawItems } = body;
+    // Every product is sold as one package — quantity is always 1.
+    const items = Array.isArray(rawItems) ? rawItems.map((i) => ({ ...i, qty: 1 })) : rawItems;
 
     if (!amount || !orderId || !customer) {
       return res.status(400).json({ ok: false, error: "missing fields" });
@@ -61,7 +63,7 @@ export default async function handler(req, res) {
           Name: line.name,
           Description: `הזמנה ${orderId}`,
         },
-        Quantity: line.qty,
+        Quantity: 1, // every product is sold as one package — never multiply
         UnitPrice: catalogPrice ?? 0,
         Description: `הזמנה ${orderId}`,
       };
