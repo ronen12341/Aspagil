@@ -93,6 +93,7 @@
   .order{max-width:780px;margin:0 auto;}
   .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
   .opt{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 8px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s;}
+  .opt.wide{grid-column:1/-1;}
   .opt input{position:absolute;opacity:0;pointer-events:none;}
   .opt.hot{border-color:#D9C3A8;background:#FFFCF8;}
   .opt:has(input:checked){border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown);}
@@ -205,6 +206,7 @@ fbq('init','1700336205074288');fbq('track','PageView');
         <label class="opt hot"><input type="radio" name="lpqty" value="1000" data-total="800" checked><span class="tag">מומלץ</span><span class="q">1,000 כוסות</span><span class="t">₪800</span><span class="u">₪0.80 לכוס</span><span class="sh">+60 ₪ משלוח</span><span class="sel"></span></label>
         <label class="opt"><input type="radio" name="lpqty" value="5000" data-total="2,750"><span class="q">5,000 כוסות</span><span class="t">₪2,750</span><span class="u">₪0.55 לכוס</span><span class="sh">+250 ₪ משלוח</span><span class="sel"></span></label>
         <label class="opt"><input type="radio" name="lpqty" value="10000" data-total="4,500"><span class="q">10,000 כוסות</span><span class="t">₪4,500</span><span class="u">₪0.45 לכוס</span><span class="sh">משלוח בתיאום</span><span class="sel"></span></label>
+        <label class="opt wide"><input type="radio" name="lpqty" value="20000" data-total="8,000"><span class="q">20,000 כוסות</span><span class="t">₪8,000</span><span class="u">₪0.40 לכוס</span><span class="sh">משלוח בתיאום</span><span class="sel"></span></label>
       </div>
       <p class="shipline"><span>משלוח: עד 1,000 כוסות 60 ₪</span><span>עד 2,000 – 120 ₪</span><span>עד 3,000 – 180 ₪</span><span>עד 5,000 – 250 ₪</span><span>מעל 5,000 בתיאום</span><span>איסוף עצמי חינם</span></p>
       <a class="btn btn-main btn-block" id="lpOrder" href="/order?qty=1000">להזמנת 1,000 כוסות · ₪800</a>
@@ -236,7 +238,7 @@ fbq('init','1700336205074288');fbq('track','PageView');
 <section class="sec sand">
   <div class="wrap faq">
     <h2>שאלות נפוצות</h2>
-    <details><summary>מהי הכמות המינימלית?</summary><p>500 כוסות. לכמויות מעל 10,000 כוסות נשלחת הצעת מחיר אישית.</p></details>
+    <details><summary>מהי הכמות המינימלית?</summary><p>500 כוסות. לכמויות מעל 20,000 כוסות נשלחת הצעת מחיר אישית.</p></details>
     <details><summary>איך שולחים לוגו?</summary><p>אפשר להעלות את הקובץ בדף ההזמנה, או לשלוח בוואטסאפ ל-03-9600550 או במייל sales@aspagil.com. גם JPG פשוט מתאים. אין מעצב? נעזור.</p></details>
     <details><summary>כמה זמן לוקח לקבל את הכוסות?</summary><p>הדמיה תוך 24 שעות. ייצור 2–14 ימי עסקים לאחר אישור ההזמנה והעיצוב, ועוד עד 6 ימי עסקים למשלוח. הזמנה דחופה? התקשרו 03-9600550.</p></details>
     <details><summary>כמה עולה המשלוח?</summary><p>המשלוח בתשלום נוסף: עד 1,000 כוסות 60 ש"ח, עד 2,000 – 120 ש"ח, עד 3,000 – 180 ש"ח, עד 5,000 – 250 ש"ח, ומעל 5,000 בתיאום. איסוף עצמי מבני ברק בחינם, בתיאום מראש.</p></details>

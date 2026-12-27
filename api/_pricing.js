@@ -18,6 +18,7 @@ const CATALOG_PRICES = {
   "9oz-2000": 1500,
   "9oz-5000": 2750,
   "9oz-10000": 4500,
+  "9oz-20000": 8000,
   // contact.html quote-calculator cart item (id = "cups-" + qty)
   "cups-500": 500,
   "cups-1000": 800,
@@ -25,6 +26,7 @@ const CATALOG_PRICES = {
   "cups-3000": 2100,
   "cups-5000": 2750,
   "cups-10000": 4500,
+  "cups-20000": 8000,
   // Lids (מכסים) — 0.15 ₪ per lid incl. VAT. id = "lids-" + qty
   "lids-500": 75,
   "lids-1000": 150,
