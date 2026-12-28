@@ -26,7 +26,7 @@ const PAN_SOURCE = { 1: "הקלדת פרטי כרטיס (טלפוני)", 3: "א�
 const CREDIT_TERMS = { 1: "אשראי רגיל" };
 const PAYMENT_SOURCE = { 1: "חיוב ידני במערכת", 3: "דף תשלום", 7: "אתר (Redirect)" };
 // Billing_Flags ("פרטי העסקה" in Sumit's UI). Empty = plain card entry.
-const WALLET = { 1: "Apple Pay", 2: "Google Pay" };
+const WALLET = { 1: "Apple Pay", 2: "Google Pay", 8: "ביט" };
 
 function named(table, code) {
   if (code === null || code === undefined || code === "") return "";
@@ -251,7 +251,7 @@ export function buildPaymentEmail(d, siteLabel) {
     ["4 ספרות אחרונות", d.cardLast4],
     ["מספר וירטואלי בארנק", d.terminalLast4],
     ["תוקף", d.expiry],
-    ["ת\"ז בעל/ת הכרטיס", d.citizenId || (d.walletName ? "לא נמסרת בתשלום בארנק" : "")],
+    ["ת\"ז בעל/ת הכרטיס", d.citizenId || (d.walletName && d.walletName !== WALLET[8] ? "לא נמסרת בתשלום בארנק" : "")],
     ["מותג", d.brand],
     ["מנפיק", d.issuer],
     ["סולק", d.acquirer],
