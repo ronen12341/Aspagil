@@ -130,6 +130,7 @@ export default async function handler(req, res) {
       },
       Items: lineItems,
       VATIncluded: true,
+      Header: "אספגיל כוסות | אמריקן אקספרס ודיינרס לא מתקבלים",
       RedirectURL: redirectUrl,
       IPNURL: `https://www.aspagil.com/api/payment-notify?${notifyQuery}`,
       CancelRedirectURL: failureUrl,
