@@ -227,9 +227,13 @@ fbq('init','1700336205074288');fbq('track','PageView');
           <!-- Payment method — shown only when a fixed-price quantity is selected -->
           <fieldset id="payment-fieldset" style="display:none;border:0;padding:0;margin:0 0 10px;">
             <div style="font-weight:700;margin-bottom:6px;">בחרו אופן תשלום</div>
+            <div style="margin:0 0 10px">
+              <div style="border-radius:10px;padding:10px 14px;font-size:18px;font-weight:700;line-height:1.4;text-wrap:balance;background:#dcfce7;color:#14532d"><span style="color:#15803d" aria-hidden="true">✓</span> ויזה, מאסטרקארד, ישראכרט וביט</div>
+              <div style="border-radius:10px;padding:10px 14px;font-size:18px;font-weight:700;line-height:1.4;text-wrap:balance;background:#fee2e2;color:#7f1d1d;margin-top:8px"><span style="color:#dc2626" aria-hidden="true">✗</span> אמריקן אקספרס ודיינרס לא מתקבלים<div style="font-size:15px;font-weight:400">גם לא דרך <span style="white-space:nowrap">Google Pay</span> או <span style="white-space:nowrap">Apple Pay</span></div></div>
+            </div>
             <label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:2px solid #E5E5E8;border-radius:10px;margin-bottom:8px;cursor:pointer;">
               <input type="radio" name="paymentMethod" value="online" id="pay-online" checked style="margin-top:4px;">
-              <span><strong>💳 תשלום מאובטח באשראי או בביט עכשיו</strong><br><span style="font-size:0.82rem;color:var(--gray-700);">חיוב מיידי (Sumit) · חשבונית במייל · לא ניתן לשלם באמריקן אקספרס ובדיינרס (גם לא דרך Google Pay / Apple Pay)</span></span>
+              <span><strong>💳 תשלום מאובטח באשראי או בביט עכשיו</strong><br><span style="font-size:0.82rem;color:var(--gray-700);">חיוב מיידי (Sumit) · חשבונית במייל</span></span>
             </label>
             <label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:2px solid #E5E5E8;border-radius:10px;cursor:pointer;">
               <input type="radio" name="paymentMethod" value="bank" id="pay-bank" style="margin-top:4px;">
