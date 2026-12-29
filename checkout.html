@@ -173,12 +173,9 @@ fbq('init','1700336205074288');fbq('track','PageView');
           <!-- Payment method — shown only when total > 0 and no unpriced items -->
           <fieldset class="payment-fieldset" id="paymentFieldset" style="display:none">
             <legend>בחרו אופן תשלום</legend>
-            <div class="card-warn" role="alert">
-              <div class="card-warn-ic" aria-hidden="true">!</div>
-              <div>
-                <div class="card-warn-title">שימו לב – כרטיסים שלא מתקבלים</div>
-                <div class="card-warn-text">לא ניתן לשלם בכרטיס <b>אמריקן אקספרס (American Express)</b> ובכרטיס <b>דיינרס (Diners)</b> – <b>גם לא דרך Google Pay או Apple Pay.</b><br>ניתן לשלם בכרטיסי ויזה, מאסטרקארד וישראכרט, וגם בביט (bit).</div>
-              </div>
+            <div class="card-warn" style="display:block">
+              <div style="display:flex;gap:.5rem"><b style="color:#15803d" aria-hidden="true">✓</b><span>ויזה, מאסטרקארד, ישראכרט וביט</span></div>
+              <div style="display:flex;gap:.5rem;margin-top:.25rem"><b style="color:#b91c1c" aria-hidden="true">✗</b><span>אמריקן אקספרס ודיינרס לא מתקבלים, גם לא דרך Google Pay או Apple Pay</span></div>
             </div>
             <label class="payment-option">
               <input type="radio" name="paymentMethod" value="online" checked>
