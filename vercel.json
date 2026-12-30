@@ -641,6 +641,30 @@
       ],
       "destination": "https://www.aspagil.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "\\d+"
+        }
+      ],
+      "destination": "/old-page",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "\\d+"
+        }
+      ],
+      "destination": "/old-page",
+      "permanent": true
     }
   ],
   "headers": [
@@ -684,6 +708,10 @@
     {
       "source": "/order",
       "destination": "/contact"
+    },
+    {
+      "source": "/old-page",
+      "destination": "/api/old-page"
     }
   ],
   "functions": {
