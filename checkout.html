@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/assets/css/pay.css?v=1">
 <script src="/assets/js/attribution.js"></script>
 <!-- Meta Pixel - אספגיל כוסות -->
 <script>
@@ -173,24 +174,34 @@ fbq('init','1700336205074288');fbq('track','PageView');
           <!-- Payment method — shown only when total > 0 and no unpriced items -->
           <fieldset class="payment-fieldset" id="paymentFieldset" style="display:none">
             <legend>בחרו אופן תשלום</legend>
-            <div style="margin:0 0 1rem">
-              <div style="border-radius:10px;padding:10px 14px;font-size:18px;font-weight:700;line-height:1.4;text-wrap:balance;background:#dcfce7;color:#14532d"><span style="color:#15803d" aria-hidden="true">✓</span> ויזה, מאסטרקארד, ישראכרט וביט</div>
-              <div style="border-radius:10px;padding:10px 14px;font-size:18px;font-weight:700;line-height:1.4;text-wrap:balance;background:#fee2e2;color:#7f1d1d;margin-top:8px"><span style="color:#dc2626" aria-hidden="true">✗</span> אמריקן אקספרס ודיינרס לא מתקבלים<div style="font-size:15px;font-weight:400">גם לא דרך <span style="white-space:nowrap">Google Pay</span> או <span style="white-space:nowrap">Apple Pay</span></div></div>
-            </div>
-            <label class="payment-option">
+            <label class="pay-card">
               <input type="radio" name="paymentMethod" value="online" checked>
               <div>
-                <div class="payment-option-title">💳 תשלום מאובטח באשראי או בביט עכשיו</div>
-                <div class="payment-option-desc">חיוב מיידי באתר מאובטח של Sumit. תקבלו חשבונית במייל.</div>
+                <span class="pay-title">💳 תשלום מאובטח באשראי או בביט עכשיו</span>
+                <div class="pay-wallets" data-submit="submitBtn">
+                  <button type="button" data-wallet="apple" aria-label="תשלום ב-Apple Pay"><img src="/assets/pay/apple-pay.svg" alt="" width="84" height="56"></button>
+                  <button type="button" data-wallet="google" aria-label="תשלום ב-Google Pay"><img src="/assets/pay/google-pay.svg" alt="" width="84" height="56"></button>
+                </div>
+                <span class="pay-fast">הכי מהיר: משלמים בלחיצה, בלי להקליד מספר כרטיס.</span>
+                <span class="pay-desc">חיוב מיידי באתר מאובטח של Sumit. תקבלו חשבונית במייל.</span>
               </div>
             </label>
-            <label class="payment-option">
+            <label class="pay-card">
               <input type="radio" name="paymentMethod" value="bank">
               <div>
-                <div class="payment-option-title">🏦 העברה בנקאית</div>
-                <div class="payment-option-desc">לאחר שליחת ההזמנה תקבלו את פרטי החשבון. ההזמנה תיכנס לייצור לאחר קליטת ההעברה.</div>
+                <span class="pay-title">🏦 העברה בנקאית</span>
+                <span class="pay-desc">לאחר שליחת ההזמנה תקבלו את פרטי החשבון. ההזמנה תיכנס לייצור לאחר קליטת ההעברה.</span>
               </div>
             </label>
+            <div class="pay-accepted">
+              <div class="pay-chips">
+                <span>ביט</span>
+                <img src="/assets/pay/visa.svg" alt="ויזה" width="48" height="32">
+                <img src="/assets/pay/mastercard.svg" alt="מאסטרקארד" width="48" height="32">
+                <span>ישראכרט</span>
+              </div>
+              <p class="pay-refused">אמריקן אקספרס ודיינרס לא מתקבלים, גם לא דרך הארנק בטלפון.</p>
+            </div>
           </fieldset>
 
           <div class="how-it-works" id="howItWorks">
@@ -645,5 +656,6 @@ fbq('init','1700336205074288');fbq('track','PageView');
 <script>
 (function(){var sent=false;document.addEventListener('focusin',function(e){if(sent||!e.target.closest||!e.target.closest('form'))return;sent=true;if(typeof fbq==='function'){try{fbq('track','InitiateCheckout');}catch(x){}}},true);})();
 </script>
+<script src="/assets/js/payment-logos.js?v=1"></script>
 </body>
 </html>

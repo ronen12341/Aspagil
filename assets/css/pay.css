@@ -1,0 +1,18 @@
+/* Payment choice: same look as the gintz.co.il checkout */
+.pay-card{display:flex;gap:12px;align-items:flex-start;padding:16px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin-bottom:8px}
+.pay-card:has(input:checked){border-color:var(--accent);background:#F5F0E8}
+.pay-card input[type=radio]{margin-top:5px;flex:none;accent-color:var(--accent)}
+.pay-title{display:block;font-weight:700;color:var(--brown)}
+.pay-desc{display:block;font-size:.875rem;color:var(--gray-500)}
+.pay-wallets{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pay-wallets button{padding:0;border:0;background:none;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.16);cursor:pointer;line-height:0;transition:transform .15s}
+.pay-wallets button:active{transform:scale(.95)}
+.pay-wallets button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pay-wallets button:disabled{opacity:.6}
+.pay-wallets img{height:56px;width:auto}
+.pay-fast{display:block;font-weight:700;color:var(--brown);margin-bottom:4px}
+.pay-accepted{margin:12px 0}
+.pay-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.875rem;font-weight:700;color:var(--brown)}
+.pay-chips span{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.pay-chips img{height:32px;width:auto}
+.pay-refused{font-size:.875rem;color:#6b5540;margin:8px 0 0}
