@@ -778,6 +778,8 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
     var originalHtml = btn.innerHTML;
     btn.disabled = true;
     btn.innerHTML = '⏳ מוסיף לעגלה...';
+    var sendArtworkOnly = null;
+    var orderSent = false;
 
     try {
       var notes    = (document.getElementById('c-msg') || {value:''}).value.trim();
@@ -796,9 +798,12 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
         }
 
         if (artworkUrl) {
-          // Notify the business immediately with the download link
-          try {
-            await fetch('/api/submit-form', {
+          // The link travels in the order notes, and /api/order puts the file
+          // in the order email itself, under the same order number. A separate
+          // artwork email goes out only if sending the order fails.
+          var artworkNotes = notes;
+          sendArtworkOnly = function() {
+            return fetch('/api/submit-form', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
@@ -813,12 +818,12 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
                   quantity: qty,
                   artwork_url: artworkUrl,
                   artwork_name: file.name,
-                  notes: notes || '—',
+                  notes: artworkNotes || '—',
                   gclid: typeof window.getGclid === 'function' ? window.getGclid() : undefined
                 }
               })
-            });
-          } catch (sendErr) { console.error('submit-form notify failed:', sendErr); }
+            }).catch(function(sendErr) { console.error('submit-form notify failed:', sendErr); });
+          };
           notes = (notes ? notes + '\n' : '') + 'קובץ גרפיקה: ' + file.name + ' — ' + artworkUrl;
         } else {
           // Upload failed — don't silently drop the file; let the customer choose.
@@ -905,6 +910,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
         })
       });
       if (!orderRes.ok) { var orderErr = {}; try { orderErr = await orderRes.json(); } catch (x) {} throw new Error(orderErr.message || 'שליחת ההזמנה נכשלה. נסו שוב או התקשרו: 03-9600550.'); }
+      orderSent = true;
       var orderData = await orderRes.json();
       var orderId = orderData.orderId || ('ORD-' + Date.now());
 
@@ -975,6 +981,7 @@ t.addEventListener('click',()=>{n.classList.toggle('is-open');});
 
     } catch(err) {
       console.error(err);
+      if (sendArtworkOnly && !orderSent) sendArtworkOnly();
       showErr('שגיאה: ' + (err.message || 'לא ידוע'));
       btn.disabled = false;
       btn.innerHTML = originalHtml;

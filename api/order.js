@@ -11,6 +11,7 @@
 
 import { getCatalogPrice, computeShipping } from "./_pricing.js";
 import { attributionHtml, shortSource, normalizeAttribution } from "./_attribution.js";
+import { extractArtwork, artworkFileName, artworkPreviewUrl, fetchArtworkAttachment } from "./_artwork.js";
 
 const BUSINESS_EMAIL = "salesaspagil@gmail.com";
 // Send from aspagil.com, verified in this Resend account (gilcups.com is
@@ -41,7 +42,25 @@ function generateOrderId() {
   return `ORD-${ymd}-${rand}`;
 }
 
-function buildEmailHtml(orderId, body) {
+// The artwork that belongs to this order — or a clear warning that it's missing.
+function artworkHtml(art) {
+  if (!art.file) {
+    return art.expected ? `<div style="background:#fef2f2;border:2px solid #dc2626;color:#991b1b;padding:14px 16px;border-radius:8px;margin:12px 0;font-size:15px;font-weight:bold;">
+    ⚠️ חסרה גרפיקה — הלקוח הזמין בלי לצרף קובץ
+  </div>` : "";
+  }
+  const url = escapeHtml(art.file.url);
+  const preview = artworkPreviewUrl(art.file);
+  return `<div style="background:#E6F4EA;border:2px solid #1F6638;color:#14532d;padding:14px 16px;border-radius:8px;margin:12px 0;">
+    <div style="font-size:16px;font-weight:bold;">📎 הגרפיקה של ההזמנה הזו</div>
+    <div style="margin:4px 0;word-break:break-word;">${escapeHtml(art.fileName)}</div>
+    ${art.file.name ? `<div style="font-size:12px;color:#5a7a64;word-break:break-word;">שם הקובץ אצל הלקוח: ${escapeHtml(art.file.name)}</div>` : ""}
+    ${preview ? `<a href="${url}"><img src="${escapeHtml(preview)}" alt="תצוגת הגרפיקה" style="display:block;max-width:280px;width:100%;margin:10px 0;border:1px solid #cfe3d5;background:#fff;"></a>` : ""}
+    <a href="${url}" style="display:inline-block;background:#1F6638;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:6px;">⬇ הורדת הקובץ</a>
+  </div>`;
+}
+
+function buildEmailHtml(orderId, body, art) {
   const { customer, items, totalPrice, hasUnpricedItems, paymentMethod, shipping, fulfillmentMethod } = body;
   const waLink = `https://wa.me/${toIsraeliE164(customer.phone)}`;
   const isPickup = fulfillmentMethod === "pickup";
@@ -75,6 +94,7 @@ function buildEmailHtml(orderId, body) {
   <p style="color:#666;margin:4px 0;">מספר הזמנה: <strong style="color:#3B1F0A;">${orderId}</strong></p>
   <p style="color:#666;margin:4px 0;">${new Date().toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" })}</p>
   <p style="margin:12px 0;">${paymentBadge} ${fulfillmentBadge}</p>
+  ${artworkHtml(art)}
   ${attributionHtml(normalizeAttribution(body.attribution, gclid), escapeHtml)}
 
   ${isPickup ? `<div style="background:#7A4E00;color:#fff;padding:14px 16px;border-radius:8px;margin:12px 0;font-size:15px;font-weight:bold;">
@@ -270,16 +290,32 @@ export default async function handler(req, res) {
     body.paymentMethod = isBank ? "bank" : paymentMethod;
 
     const orderId = generateOrderId();
-    const html = buildEmailHtml(orderId, body);
-    const subject = `🛒 הזמנה חדשה ${orderId} — ${customer.name} [${shortSource(normalizeAttribution(body.attribution, body.gclid))}]`;
+    // Same order number on the order, the email and the artwork file.
+    const { artwork, notes } = extractArtwork(customer.notes);
+    if (artwork) customer.notes = notes;
+    const art = {
+      file: artwork,
+      expected: body.items.some((i) => /^cups-/.test(String(i.id || ""))),
+      fileName: artwork ? artworkFileName(orderId, customer.name, body.items, artwork) : "",
+    };
+    const attachment = artwork ? await fetchArtworkAttachment(artwork, art.fileName) : null;
+    const artTag = artwork ? " 📎" : art.expected ? " ⚠️ חסרה גרפיקה" : "";
+    const html = buildEmailHtml(orderId, body, art);
+    const subject = `🛒 הזמנה חדשה ${orderId} — ${customer.name} [${shortSource(normalizeAttribution(body.attribution, body.gclid))}]${artTag}`;
 
-    const result = await sendViaResend(apiKey, {
+    const mail = {
       from: RESEND_FROM,
       to: [BUSINESS_EMAIL],
       reply_to: (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(customer.email || "").trim()) ? String(customer.email).trim() : undefined),
       subject,
       html,
-    });
+    };
+    let result = await sendViaResend(apiKey, attachment ? { ...mail, attachments: [attachment] } : mail);
+    // Never lose an order notification because of its attachment.
+    if (!result.ok && attachment) {
+      console.error("Email with artwork failed, retrying without it:", result.error);
+      result = await sendViaResend(apiKey, mail);
+    }
 
     if (!result.ok) {
       console.error("Email send failed:", result.error);
@@ -318,7 +354,7 @@ ${isBank ? `<div style="border:2px solid #0e7490;border-radius:10px;padding:14px
 
     try {
       const itemsTxt = (items || []).map((it) => `• ${it.name || it.title || it.product || "פריט"}${it.quantity || it.qty ? " x" + (it.quantity || it.qty) : ""}`).join("\n");
-      const waText = `🛒 הזמנה חדשה באספגיל (כוסות)\nמספר: ${orderId}\nשם: ${customer.name}\nטלפון: ${customer.phone}\n${itemsTxt}\n${isBank ? "🏦 העברה בנקאית — ממתין להעברה\n" : ""}סה"כ: ${body.totalPrice ? body.totalPrice + " ש\"ח" : "לפי הצעה"}`;
+      const waText = `🛒 הזמנה חדשה באספגיל (כוסות)\nמספר: ${orderId}\nשם: ${customer.name}\nטלפון: ${customer.phone}\n${itemsTxt}\n${artwork ? `📎 גרפיקה: ${artwork.url}\n` : art.expected ? "⚠️ חסרה גרפיקה\n" : ""}${isBank ? "🏦 העברה בנקאית — ממתין להעברה\n" : ""}סה"כ: ${body.totalPrice ? body.totalPrice + " ש\"ח" : "לפי הצעה"}`;
       // await so the serverless function isn't frozen before the request leaves
       await sendWhatsApp(waText);
     } catch (err) {
