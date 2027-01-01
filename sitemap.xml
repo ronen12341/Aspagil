@@ -3,50 +3,50 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.aspagil.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.aspagil.com/"/>
   </url>
   <url>
     <loc>https://www.aspagil.com/paper-cups</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.95</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/paper-cups-9oz</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.9</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.aspagil.com/cardboard-cups</loc>
-    <lastmod>2026-11-21</lastmod>
-    <priority>0.95</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.aspagil.com/printing</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.9</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.aspagil.com/disc-duplication</loc>
-    <lastmod>2026-11-21</lastmod>
-    <priority>0.6</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.aspagil.com/faq</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://www.aspagil.com/cardboard-cups</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.aspagil.com/printing</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.aspagil.com/disc-duplication</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.aspagil.com/faq</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://www.aspagil.com/customers</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.85</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -58,49 +58,49 @@
   </url>
   <url>
     <loc>https://www.aspagil.com/products/disposable</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/products/events</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/products/food-stalls</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/products/birthdays</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/about</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/terms</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/contact</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.85</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -112,43 +112,43 @@
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/cup-design-tips</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.85</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.aspagil.com/blog/minimum-order-guide</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.85</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://www.aspagil.com/blog/minimum-order-guide</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.85</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://www.aspagil.com/blog/paper-vs-plastic-cups</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.85</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/branded-cups-price</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.85</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/cups-as-advertising</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.85</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/cardboard-cups-guide</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/branded-coffee-cups-cafe</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -160,31 +160,31 @@
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/order-timeline</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/cup-print-file-guide</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/cups-for-events</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/where-to-order-branded-cups</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.aspagil.com/blog/branded-cups-restaurants</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>

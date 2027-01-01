@@ -1,0 +1,44 @@
+name: IndexNow ping
+
+# After every push to main: wait for Vercel to deploy, then tell IndexNow
+# (Bing / Copilot / ChatGPT search) which pages changed. See scripts/indexnow.py.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      since_days:
+        description: "Send pages whose sitemap lastmod is within this many days"
+        default: "1"
+      send_all:
+        description: "Send every URL in the sitemap"
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for the Vercel deploy
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: Ping IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          SINCE: ${{ inputs.since_days || '1' }}
+          SEND_ALL: ${{ inputs.send_all && '--all' || '' }}
+        run: |
+          CHANGED=""
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only "$BEFORE" "$AFTER")
+          fi
+          python3 scripts/indexnow.py --host www.aspagil.com --key 0b03b1d948dd9cfa47e969b4fecda6fa \
+            --mode static --since-days "$SINCE" $SEND_ALL --changed-files $CHANGED
